@@ -1,0 +1,109 @@
+---
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/noto-sans-jp';
+import '@/styles/global.css';
+import { getImage } from 'astro:assets';
+
+import Avatar from '@/components/Avatar.astro';
+import Icon from '@/components/Icon.astro';
+import avatar from '@/images/icon.png';
+import * as ui from '@/styles/common.css';
+
+import * as css from './SiteLayout.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  cover?: ImageMetadata;
+  plain?: boolean;
+  noIndex?: boolean;
+}
+const {
+  title,
+  description = 'すばるのポートフォリオ。つくったものや、これまでの活動、ウェブ開発についての記録をまとめています。',
+  cover = avatar,
+  plain,
+  noIndex,
+} = Astro.props;
+const fullTitle = title ? `${title} | su8ru.dev` : 'subaru — su8ru.dev';
+const image = await getImage({
+  src: cover,
+  width: Math.min(cover.width, 1200),
+  format: cover === avatar ? 'png' : 'jpeg',
+  quality: 88,
+});
+// build.format が file のとき、静的生成中の pathname は .html で終わる。
+const path = Astro.url.pathname.replace(/^\/index\.html$/, '/').replace(/\.html$/, '');
+const canonical = new URL(path, Astro.site);
+function currentPage(href: string) {
+  if (path === href) return 'page';
+  return path.startsWith(`${href}/`) ? 'location' : undefined;
+}
+const links = [
+  { label: 'Works', href: '/works' },
+  { label: 'Timeline', href: '/timeline' },
+  { label: 'Blog', href: '/blog' },
+];
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="alternate" type="application/rss+xml" title="Blog | su8ru.dev" href="/rss.xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image.src, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content={cover === avatar ? 'summary' : 'summary_large_image'} />
+  </head>
+  <body class={!plain ? ui.dotted : undefined}>
+    <a href="#main" class={css.skipLink}>
+      本文へ移動
+    </a>
+    <header class={css.header}>
+      <a href="/" class={css.brand} aria-label="su8ru トップ">
+        <Avatar width={36} />
+        <span class={css.wordmark}>su8ru</span>
+      </a>
+      <nav aria-label="メイン">
+        <ul class={css.menu}>
+          {links.map(({ label, href }) => (
+            <li>
+              <a href={href} class={css.navLink} aria-current={currentPage(href)}>
+                <span class={currentPage(href) && ui.marker}>{label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+    <main id="main" class={css.main}>
+      <slot />
+    </main>
+    <footer class={css.footer}>
+      <div class={css.footerRow}>
+        <a href="/" class={ui.link}>
+          <Avatar width={36} />© subaru
+        </a>
+        <a href="mailto:contact@su8ru.dev" class={ui.link}>
+          <Icon name="mail" />
+          contact@su8ru.dev
+        </a>
+      </div>
+      <p class={css.credit}>
+        icon by{' '}
+        <a class={ui.inlineLink} href="https://www.pixiv.net/users/40462352">
+          壱珂
+        </a>
+      </p>
+    </footer>
+  </body>
+</html>

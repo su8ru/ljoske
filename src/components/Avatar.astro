@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+
+import avatar from '@/images/icon.png';
+
+interface Props {
+  width: number;
+  class?: string;
+}
+
+const { width, class: className } = Astro.props;
+---
+
+<Image
+  src={avatar}
+  alt=""
+  class={className}
+  width={width}
+  densities={[1, 2, 3]}
+  quality={90}
+  loading="eager"
+/>

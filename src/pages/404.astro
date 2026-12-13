@@ -1,0 +1,19 @@
+---
+import Avatar from '@/components/Avatar.astro';
+import Icon from '@/components/Icon.astro';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import * as ui from '@/styles/common.css';
+
+import * as css from './_internal/notFound.css';
+---
+
+<SiteLayout title="ページが見つかりません" noIndex>
+  <div class:list={[ui.wrap, ui.page, css.error]}>
+    <Avatar width={144} />
+    <h1 class={ui.pageTitle}>404</h1>
+    <p>ページが見つかりませんでした。</p>
+    <a href="/" class={ui.link}>
+      <Icon name="back" /> トップに戻る
+    </a>
+  </div>
+</SiteLayout>
