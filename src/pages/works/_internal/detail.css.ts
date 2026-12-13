@@ -26,4 +26,4 @@ export const gallery = style([
 ]);
 export const related = style([narrow, sprinkles({ marginBlockStart: 'xxl' }), { width: '100%' }]);
 export const subtitle = style([type.item, sprinkles({ marginBlockEnd: 'base' })]);
-export const back = style([sprinkles({ marginBlockStart: 'xxl' }), { textAlign: 'center' }]);
+export const back = sprinkles({ marginBlockStart: 'xxl' });

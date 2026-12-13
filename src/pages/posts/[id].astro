@@ -45,13 +45,13 @@ const { Content } = await render(post);
     </article>
     <div class={css.below}>
       {related && (
-        <a class={ui.link} href={`/works/${related.id}`}>
-          関連作品　{related.data.title}
+        <a class={css.related} href={`/works/${related.id}`}>
+          Related Works: {related.data.title}
           <Icon name="next" />
         </a>
       )}
       <a class={ui.link} href="/posts">
-        <Icon name="back" /> 記事一覧に戻る
+        <Icon name="back" /> Posts
       </a>
     </div>
   </div>

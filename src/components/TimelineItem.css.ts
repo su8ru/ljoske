@@ -18,7 +18,7 @@ export const metadata = style([
   {
     display: 'grid',
     gridTemplateColumns: 'minmax(4.75rem, max-content) minmax(0, 1fr)',
-    alignItems: 'baseline',
+    alignItems: 'center',
   },
 ]);
 export const source = style([
@@ -39,7 +39,7 @@ export const title = style([
 ]);
 export const related = style([
   type.small,
-  sprinkles({ color: 'link', gap: 'sm' }),
+  sprinkles({ color: 'muted', gap: 'sm' }),
   { display: 'inline-flex', alignItems: 'center', width: 'fit-content' },
 ]);
 export const start = sprinkles({ color: 'ink' });
