@@ -4,8 +4,8 @@ import SiteLayout from '@/layouts/SiteLayout.astro';
 import { getPosts } from '@/lib/content';
 import * as ui from '@/styles/common.css';
 
-import * as css from './_internal/blog.css';
 import PostDate from './_internal/Date.astro';
+import * as css from './_internal/posts.css';
 
 const posts = await getPosts();
 ---
@@ -29,7 +29,7 @@ const posts = await getPosts();
       <ol>
         {posts.map(({ id, data }) => (
           <li class={ui.divider}>
-            <a href={`/blog/${id}`} class={css.post}>
+            <a href={`/posts/${id}`} class={css.post}>
               <div class={css.info}>
                 <PostDate publishedOn={data.publishedOn} />
                 <Icon name="next" />

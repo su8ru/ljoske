@@ -32,7 +32,7 @@ test('活動、公開記事、登壇を日付の降順でそれぞれ1件ずつ�
       id: 'note',
       title: post.data.title,
       date,
-      url: '/blog/note',
+      url: '/posts/note',
       workId: 'timetable',
     },
     {

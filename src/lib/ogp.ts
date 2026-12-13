@@ -97,7 +97,7 @@ function stars(x: number, y: number, scale: number): Node {
   };
 }
 
-function blogCard(title: string, fontSize: number): Node[] {
+function postCard(title: string, fontSize: number): Node[] {
   return [
     {
       type: 'text',
@@ -146,7 +146,7 @@ function prepareCard(title?: string, fontSize = titleSize) {
       gap: 104,
       paddingBottom: title ? 24 : 0,
     },
-    children: title ? blogCard(title, fontSize) : [wordmark(184), portrait(356, true)],
+    children: title ? postCard(title, fontSize) : [wordmark(184), portrait(356, true)],
   };
   // Fontsource の unicode-range から、記事タイトルに使う日本語フォントだけを読み込む。
   return renderer.prepare(card, {

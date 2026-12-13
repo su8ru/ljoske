@@ -66,7 +66,7 @@ export function buildTimeline(
       title: data.title,
       date: data.publishedOn,
       featured: data.featured,
-      url: `/blog/${id}`,
+      url: `/posts/${id}`,
       workId: data.work?.id,
     });
   }
