@@ -3,6 +3,9 @@ title: こすとれ
 description: 京王線・都営新宿線の列車走行位置マップ
 date: "2020-04-01"
 type: 趣味
+links:
+  - https://kostl.info/
+  - https://github.com/su8ru/kostl-next
 images:
   - src: ./kostl-main.png
     alt: メイン画面

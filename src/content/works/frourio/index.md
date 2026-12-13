@@ -3,6 +3,11 @@ title: Frourio
 description: 日本語版と英語版の公式ドキュメント
 date: "2023-08-01"
 type: OSS
+links:
+  - https://ja.frourio.com/
+  - https://frourio.com/
+  - https://github.com/frourios/ja.frourio.com
+  - https://github.com/frourios/frourio.com
 images:
   - src: ./frourio-hero.png
     alt: トップページ。ベルトコンベアが実際に動く
@@ -10,6 +15,6 @@ images:
     alt: 独特なルーティングシステムも詳しく説明
 ---
 
-TypeScript 製フルスタックフレームワーク『Frourio』の公式ドキュメントの制作を[英語版](https://frourio.com)、[日本語版](https://ja.frourio.com)ともに担当しました。
+TypeScript 製フルスタックフレームワーク『Frourio』の公式ドキュメントは、日本語版と英語版の両方を担当しました。
 
-また、関連パッケージの [frourio](https://www.npmjs.com/package/frourio) や [aspida](https://www.npmjs.com/package/aspida) の一部開発も担当しました。
+また、関連パッケージの frourio や aspida の一部開発も担当しました。

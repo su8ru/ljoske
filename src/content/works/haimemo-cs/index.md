@@ -4,6 +4,8 @@ description: PS4・Nintendo Switch 版 公式サイト
 date: "2024-04-25"
 type: 商業
 role: デザイン・実装
+links:
+  - https://asanoha-factory.com/haimemo-cs/
 images:
   - src: ./haimemo-cs-hero.png
     alt: ファーストビュー
@@ -14,7 +16,5 @@ images:
 ---
 
 同人ノベルゲーム『廃遊園地のメメントメモリア』の PlayStation 4 / Nintendo Switch 移植版の公式ウェブサイトを制作しました。
-
-[廃遊園地のメメントメモリア 公式サイト](https://asanoha-factory.com/haimemo-cs)
 
 © アサノハ製作所

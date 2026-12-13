@@ -3,6 +3,8 @@ title: su8ru.dev (2022)
 description: Next.js と Chakra UI でつくったポートフォリオ
 date: "2022-04-01"
 type: 趣味
+links:
+  - https://github.com/su8ru/su8ru.dev
 images:
   - src: ./su8ru-dev-old-hero.png
     alt: ファーストビュー
