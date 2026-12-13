@@ -60,12 +60,6 @@ qiita-bb4d497a1652e693343d:
   url: https://qiita.com/su8ru/items/bb4d497a1652e693343d
   work: su8ru-dev-old
 
-zenn-cappuccino-system:
-  title: "文化祭入退場・混雑管理システム \"CAPPUCCINO\" 開発・運用記"
-  date: "2021-11-24"
-  url: https://zenn.dev/su8ru/articles/cappuccino-system
-  work: cappuccino
-
 zenn-vultr-nginx-proxy-frourio:
   title: "月 5.5ドルで使える Vultr で nginx-proxy を構築して frourio を Docker で動かす！"
   date: "2021-01-10"
