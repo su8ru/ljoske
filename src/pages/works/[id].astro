@@ -38,7 +38,7 @@ const ogImage = await getImage({
 const { Content } = await render(work);
 ---
 
-<SiteLayout title={title} description={description} ogImage={ogImage.src} plain>
+<SiteLayout title={title} description={description} ogImage={ogImage.src}>
   <article class:list={[ui.wrap, ui.page]}>
     <header class={css.header}>
       <div class={css.bar}>

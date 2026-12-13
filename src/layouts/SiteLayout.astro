@@ -11,10 +11,9 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
-  plain?: boolean;
   noIndex?: boolean;
 }
-const { title, description, ogImage = '/og/site.png', plain, noIndex } = Astro.props;
+const { title, description, ogImage = '/og/site.png', noIndex } = Astro.props;
 const fullTitle = title ? `${title} | su8ru.dev` : 'subaru — su8ru.dev';
 // build.format が file のとき、静的生成中の pathname は .html で終わる。
 const path = Astro.url.pathname.replace(/^\/index\.html$/, '/').replace(/\.html$/, '');
@@ -49,7 +48,7 @@ const links = [
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body class={!plain ? ui.dotted : undefined}>
+  <body class={ui.dotted}>
     <a href="#main" class={css.skipLink}>
       本文へ移動
     </a>

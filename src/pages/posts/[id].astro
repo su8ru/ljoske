@@ -29,7 +29,6 @@ const { Content } = await render(post);
   title={title}
   description={getPostExcerpt(post.body)}
   ogImage={`/og/posts/${post.id}.png`}
-  plain
   noIndex={!publishedOn}
 >
   <div class:list={[ui.reading, ui.page]}>
