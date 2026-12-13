@@ -1,7 +1,7 @@
 ---
 import type { Work } from '@/lib/content';
 import { currentPeriodLabel, sourceName, type TimelineEntry } from '@/lib/timeline';
-import { currentLabel, meta, visuallyHidden } from '@/styles/common.css';
+import { meta, visuallyHidden } from '@/styles/common.css';
 
 import Icon from './Icon.astro';
 import * as css from './TimelineItem.css';
@@ -14,7 +14,7 @@ interface Props {
 const { item, work, compact } = Astro.props;
 const { period } = item;
 const source = sourceName(item);
-const showCurrentLabel = compact && period?.current && period.endDate !== null;
+const showCurrentLabel = compact && period?.current;
 ---
 
 <div class:list={[css.row, compact ? css.compact : css.regular]}>
@@ -25,11 +25,7 @@ const showCurrentLabel = compact && period?.current && period.endDate !== null;
       </time>
       <span aria-hidden="true">–</span>
       <span class={visuallyHidden}>から</span>
-      {period.endDate === null ? (
-        <span class={period.current ? css.current : css.future}>
-          {period.current ? currentPeriodLabel : '未定'}
-        </span>
-      ) : (
+      {period.endDate !== null && (
         <time class={period.futureEnd ? css.future : css.start} datetime={period.endDate}>
           {period.endDate.replaceAll('-', '.')}
         </time>
@@ -54,7 +50,7 @@ const showCurrentLabel = compact && period?.current && period.endDate !== null;
       ) : (
         <p class={css.title}>{item.title}</p>
       )}
-      {showCurrentLabel && <span class={currentLabel}>{currentPeriodLabel}</span>}
+      {showCurrentLabel && <span class={css.current}>{currentPeriodLabel}</span>}
     </div>
     {item.description && <p class={css.description}>{item.description}</p>}
     {work && (

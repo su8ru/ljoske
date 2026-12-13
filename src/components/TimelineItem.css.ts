@@ -1,4 +1,4 @@
-import { divider } from '@/styles/common.css';
+import { currentLabel, divider } from '@/styles/common.css';
 import { sprinkles, style, type, wide } from '@/styles/design';
 
 export const row = style([
@@ -43,11 +43,11 @@ export const related = style([
   { display: 'inline-flex', alignItems: 'center', width: 'fit-content' },
 ]);
 export const start = sprinkles({ color: 'ink' });
-export const current = sprinkles({ color: 'link' });
+export const current = style([currentLabel, type.small, { flexShrink: 0 }]);
 export const future = sprinkles({ color: 'muted' });
 export const currentTitle = style([
-  sprinkles({ columnGap: 'base', rowGap: 'xs' }),
-  { display: 'flex', flexWrap: 'wrap', alignItems: 'baseline' },
+  sprinkles({ gap: 'base' }),
+  { display: 'flex', alignItems: 'center' },
 ]);
 export const description = style([
   type.small,
