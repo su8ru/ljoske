@@ -18,7 +18,7 @@ sizumeUrl: https://sizu.me/su8ru/posts/esx646b69oe8
 
 ![夜の国立代々木競技場第一体育館と「現象Ⅱ」の会場入口](./yoyogi.jpeg)
 
-[花譜と再会した｜su8ru](/posts/20240116-kafu)
+[花譜と再会した｜su8ru](/posts/20240116-kaf)
 
 ## Qiita Hackathon 2024 に参加した
 
