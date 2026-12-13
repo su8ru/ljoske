@@ -1,6 +1,5 @@
 ---
 title: ヰ世界情緒と出会った
-summary: ヰ世界情緒の歌声を初めて現地で聞いた「現象Ⅱ」から、2DAYS LIVE まで。2DAYS レポを書こうと思ったんですが、気づけば 2YEARS レポに……。
 publishedOn: "2026-05-10"
 work: project-canvas
 ---

@@ -1,5 +1,7 @@
 import { dirname } from 'node:path';
 
+import { markdownToMdast, type MdastNode } from 'satteri';
+
 import { japanDate } from './date';
 
 interface Post {
@@ -58,4 +60,21 @@ export function selectPosts<T extends Post>(
       if (!bDate) return 1;
       return bDate.localeCompare(aDate);
     });
+}
+
+function inlineText(node: MdastNode): string {
+  if (node.type === 'text' || node.type === 'inlineCode') return node.value;
+  if (node.type === 'break') return ' ';
+  return 'children' in node ? node.children.map(inlineText).join('') : '';
+}
+
+export function getPostExcerpt(body = '') {
+  const paragraphs: string[] = [];
+  for (const node of markdownToMdast(body).children) {
+    if (node.type !== 'paragraph') continue;
+    const text = inlineText(node).replace(/\s+/g, ' ').trim();
+    if (text) paragraphs.push(text);
+    if (paragraphs.length === 3) break;
+  }
+  return paragraphs.join(' ') || undefined;
 }

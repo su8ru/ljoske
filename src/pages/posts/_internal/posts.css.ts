@@ -8,7 +8,7 @@ export const info = style([
   { display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
 ]);
 export const headline = style([type.heading, { textWrap: 'pretty' }]);
-export const summary = style([type.body, sprinkles({ color: 'muted' })]);
+export const excerpt = style([type.body, sprinkles({ color: 'muted' })]);
 export const related = style([link, sprinkles({ color: 'muted' })]);
 export const title = style([
   type.title,

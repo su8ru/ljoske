@@ -18,14 +18,14 @@ export const getStaticPaths = (async () => {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { post } = Astro.props;
-const { title, summary, publishedOn, work } = post.data;
+const { title, publishedOn, work } = post.data;
 const related = work ? requireWork(await getWorks(), work.id, `posts/${post.id}`) : undefined;
 const { Content } = await render(post);
 ---
 
 <SiteLayout
   title={title}
-  description={summary}
+  description={post.excerpt}
   ogImage={`/og/posts/${post.id}.png`}
   plain
   noIndex={!publishedOn}

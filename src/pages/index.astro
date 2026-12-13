@@ -2,6 +2,7 @@
 import Icon from '@/components/Icon.astro';
 import TimelineItem from '@/components/TimelineItem.astro';
 import SiteLayout from '@/layouts/SiteLayout.astro';
+import { description } from '@/lib/bio';
 import { getTimeline } from '@/lib/content';
 import * as ui from '@/styles/common.css';
 
@@ -12,7 +13,7 @@ import SelectedWorks from './_internal/SelectedWorks.astro';
 const featured = (await getTimeline()).filter((item) => item.featured);
 ---
 
-<SiteLayout>
+<SiteLayout description={description}>
   <div class={ui.wrap}>
     <Intro />
     <section aria-labelledby="works">
