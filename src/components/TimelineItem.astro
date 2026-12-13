@@ -63,8 +63,7 @@ const showCurrentLabel = compact && period?.current;
     {item.description && <p class={css.description}>{item.description}</p>}
     {work && (
       <a class={css.related} href={`/works/${work.id}`}>
-        <span>Related Work</span>
-        <span>{work.data.title}</span>
+        Related Work: {work.data.title}
         <Icon name="next" />
       </a>
     )}
