@@ -2,6 +2,8 @@ import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { defineCollection, reference } from 'astro:content';
 
+import { fetchTalks } from './lib/talks';
+
 const title = z.string().trim().min(1);
 const date = z.iso.date();
 const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, '年月は YYYY-MM 形式で指定してください');
@@ -67,4 +69,17 @@ const activities = defineCollection({
     ),
 });
 
-export const collections = { works, posts, activities };
+const slideUrl = z.url({ protocol: /^https$/, hostname: /^slides\.su8ru\.dev$/ });
+const talks = defineCollection({
+  loader: fetchTalks,
+  schema: z.object({
+    title,
+    date,
+    event: z.string().trim().min(1),
+    url: slideUrl,
+    image: slideUrl,
+    work: reference('works').optional(),
+  }),
+});
+
+export const collections = { works, posts, activities, talks };
