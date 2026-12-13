@@ -20,7 +20,7 @@ export const space = {
 
 export const wide = '(min-width: 46rem)';
 
-export const font = '"Outfit Variable", "Noto Sans JP Variable", "Hiragino Sans", sans-serif';
+export const font = '"Outfit Variable", "Hiragino Sans", "Noto Sans JP", sans-serif';
 
 export const type = styleVariants({
   wordmark: {
