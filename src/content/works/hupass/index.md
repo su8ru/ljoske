@@ -1,7 +1,8 @@
 ---
 title: Hupass
 description: 成績分布も調べられる北大生向け時間割アプリ
-date: "2026-10-01"
+date: "2023-09"
+endDate: "2026-12"
 type: 趣味
 role: フロントエンド・バックエンド・インフラ
 links:
