@@ -22,16 +22,6 @@ export const name = style([
     '@media': { [wide]: { alignSelf: 'end' } },
   },
 ]);
-export const period = style([
-  sprinkles({ backgroundColor: 'accent' }),
-  {
-    display: 'inline-block',
-    width: '.16em',
-    aspectRatio: '1',
-    borderRadius: '50%',
-    transform: 'translate(.06em,.006em)',
-  },
-]);
 
 export const portrait = style({
   position: 'relative',
