@@ -8,7 +8,7 @@ sizumeUrl: https://sizu.me/su8ru/posts/0naez4xdbe62
 
 雑な振り返り記事もあります
 
-[雑に 2023 年を振り返る｜su8ru](/posts/20231231-2023-digest)
+[雑に 2023 年を振り返る｜su8ru](/posts/20231231-digest)
 
 ## Breaking Change
 

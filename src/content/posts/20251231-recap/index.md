@@ -4,8 +4,8 @@ publishedOn: "2025-12-31"
 sizumeUrl: https://sizu.me/su8ru/posts/o89wwanh2afz
 ---
 
-- [2023](/posts/20231231-2023)
-- [2024](/posts/20241231-2024)
+- [2023](/posts/20231231-recap)
+- [2024](/posts/20241231-recap)
 
 今年はカテゴリ別でやってみる。2026 年まであと 45 分しかない…！
 
@@ -37,7 +37,7 @@ sizumeUrl: https://sizu.me/su8ru/posts/o89wwanh2afz
 
 > ただ GitHub が 511 Contributions と控えめになっているので、来年は 4 桁目指したい。
 >
-> [2024 年を振り返る｜su8ru](/posts/20241231-2024)
+> [2024 年を振り返る｜su8ru](/posts/20241231-recap)
 
 去年よりは多いですが、目標の 4 桁には届かず……。アルバイトの分を足したら余裕で越えるので納得しつつ、プライベートでももっと頑張りたい。
 

@@ -6,7 +6,7 @@ sizumeUrl: https://sizu.me/su8ru/posts/esx646b69oe8
 
 昨年↓
 
-[2023 年を振り返る｜su8ru](/posts/20231231-2023)
+[2023 年を振り返る｜su8ru](/posts/20231231-recap)
 
 今年は時系列順に行こうかな
 

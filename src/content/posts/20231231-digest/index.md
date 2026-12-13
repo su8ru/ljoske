@@ -66,4 +66,4 @@ sizumeUrl: https://sizu.me/su8ru/posts/9vih8dmsztz2
 
 ちゃんとした振り返り記事はこっち
 
-[2023 年を振り返る｜su8ru](/posts/20231231-2023)
+[2023 年を振り返る｜su8ru](/posts/20231231-recap)
