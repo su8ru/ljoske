@@ -1,8 +1,36 @@
+import { dirname } from 'node:path';
+
 import { japanDate } from './date';
 
 interface Post {
   id: string;
   data: { publishedOn?: string };
+}
+
+export function getPostId(entry: string, publishedOn: unknown): string {
+  const id = dirname(entry);
+  const match = /^(draft|\d{8})-[a-z0-9]+(?:-[a-z0-9]+)*$/.exec(id);
+  if (!match) {
+    throw new Error(
+      `posts/${entry}: ディレクトリ名は YYYYMMDD-<slug> または draft-<slug> とし、slug には半角英小文字・数字と区切りのハイフンを使ってください。`,
+    );
+  }
+
+  // generateId はスキーマ検証より先に呼ばれる。日付自体の妥当性はスキーマで検証する。
+  if (publishedOn === undefined && match[1] !== 'draft') {
+    throw new Error(
+      `posts/${entry}: publishedOn を指定するか、下書きならディレクトリ名を draft- で始めてください。`,
+    );
+  }
+  if (typeof publishedOn === 'string') {
+    const prefix = publishedOn.replaceAll('-', '');
+    if (match[1] !== prefix) {
+      throw new Error(
+        `posts/${entry}: publishedOn（${publishedOn}）に合わせてディレクトリ名を ${prefix}- で始めてください。`,
+      );
+    }
+  }
+  return id;
 }
 
 export function selectPosts<T extends Post>(

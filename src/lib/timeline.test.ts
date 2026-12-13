@@ -32,7 +32,7 @@ test('活動、公開記事、登壇を日付の降順でそれぞれ1件ずつ�
       id: 'note',
       title: post.data.title,
       date,
-      url: '/blog/note',
+      url: '/posts/note',
       workId: 'timetable',
     },
     {
@@ -45,7 +45,7 @@ test('活動、公開記事、登壇を日付の降順でそれぞれ1件ずつ�
       workId: 'timetable',
     },
   ]);
-  expect(items.map(sourceName)).toEqual(['example.com', 'Blog', 'Talks']);
+  expect(items.map(sourceName)).toEqual(['example.com', 'Posts', 'Talks']);
 });
 
 test('同日は記事、登壇、活動の順で、それぞれ入力順にかかわらず ID 順になる', () => {
@@ -109,7 +109,7 @@ test('年月だけの活動は同じ月の日付付きの項目に続けて表�
     [],
   );
   expect(items.map((item) => [item.date, sourceName(item)])).toEqual([
-    ['2026-12-13', 'Blog'],
+    ['2026-12-13', 'Posts'],
     ['2026-12-01', 'example.com'],
     ['2026-12', undefined],
     ['2026-11-30', 'Qiita'],

@@ -2,6 +2,7 @@ import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { defineCollection, reference } from 'astro:content';
 
+import { getPostId } from './lib/posts';
 import { fetchTalks } from './lib/talks';
 
 const title = z.string().trim().min(1);
@@ -24,7 +25,11 @@ const works = defineCollection({
   },
 });
 
-const postFiles = glob({ base: './src/content/posts', pattern: '*/index.md' });
+const postFiles = glob({
+  base: './src/content/posts',
+  pattern: '*/index.md',
+  generateId: ({ entry, data }) => getPostId(entry, data['publishedOn']),
+});
 
 const posts = defineCollection({
   loader: {

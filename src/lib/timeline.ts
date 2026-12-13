@@ -66,7 +66,7 @@ export function buildTimeline(
       title: data.title,
       date: data.publishedOn,
       featured: data.featured,
-      url: `/blog/${id}`,
+      url: `/posts/${id}`,
       workId: data.work?.id,
     });
   }
@@ -107,7 +107,7 @@ export function buildTimeline(
 
 export function sourceName(item: TimelineEntry): string | undefined {
   if (!item.url) return undefined;
-  if (item.kind === 'post') return 'Blog';
+  if (item.kind === 'post') return 'Posts';
   if (item.kind === 'talk') return 'Talks';
   const { hostname } = new URL(item.url);
   if (hostname === 'zenn.dev') return 'Zenn';

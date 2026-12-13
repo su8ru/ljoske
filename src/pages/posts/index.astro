@@ -4,23 +4,23 @@ import SiteLayout from '@/layouts/SiteLayout.astro';
 import { getPosts } from '@/lib/content';
 import * as ui from '@/styles/common.css';
 
-import * as css from './_internal/blog.css';
 import PostDate from './_internal/Date.astro';
+import * as css from './_internal/posts.css';
 
 const posts = await getPosts();
 ---
 
-<SiteLayout title="Blog" description="ウェブ開発の話と、すばるの制作メモ。">
+<SiteLayout title="Posts" description="ウェブ開発の話と、すばるの制作メモ。">
   <div class:list={[ui.narrow, ui.page]}>
     <div class={ui.pageHead}>
-      <h1 class={ui.pageTitle}>Blog</h1>
+      <h1 class={ui.pageTitle}>Posts</h1>
       <a class={ui.link} href="/rss.xml">
         <Icon name="rss" size="1.05em" /> RSS
       </a>
     </div>
     {posts.length === 0 ? (
       <div class={css.empty}>
-        <p>このブログにはまだ公開記事がありません。</p>
+        <p>まだ公開記事がありません。</p>
         <a href="/timeline" class={ui.link}>
           これまでに書いた記事を Timeline で見る <Icon name="next" />
         </a>
@@ -29,7 +29,7 @@ const posts = await getPosts();
       <ol>
         {posts.map(({ id, data }) => (
           <li class={ui.divider}>
-            <a href={`/blog/${id}`} class={css.post}>
+            <a href={`/posts/${id}`} class={css.post}>
               <div class={css.info}>
                 <PostDate publishedOn={data.publishedOn} />
                 <Icon name="next" />

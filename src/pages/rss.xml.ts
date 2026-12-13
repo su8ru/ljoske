@@ -9,14 +9,14 @@ export const GET: APIRoute = async ({ site }) => {
 
   return rss({
     site,
-    title: 'Blog | su8ru.dev',
+    title: 'Posts | su8ru.dev',
     description: 'すばるの制作メモと技術記事',
     trailingSlash: false,
     customData: '<language>ja</language>',
     items: posts.map(({ id, data }) => ({
       title: data.title,
       description: data.summary,
-      link: `/blog/${id}`,
+      link: `/posts/${id}`,
       pubDate: new Date(`${data.publishedOn}T00:00:00+09:00`),
     })),
   });

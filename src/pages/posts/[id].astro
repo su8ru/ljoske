@@ -8,8 +8,8 @@ import SiteLayout from '@/layouts/SiteLayout.astro';
 import { getPosts, getWorks, requireWork } from '@/lib/content';
 import * as ui from '@/styles/common.css';
 
-import * as css from './_internal/blog.css';
 import PostDate from './_internal/Date.astro';
+import * as css from './_internal/posts.css';
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
@@ -26,14 +26,14 @@ const { Content } = await render(post);
 <SiteLayout
   title={title}
   description={summary}
-  ogImage={`/og/blog/${post.id}.png`}
+  ogImage={`/og/posts/${post.id}.png`}
   plain
   noIndex={!publishedOn}
 >
   <div class:list={[ui.reading, ui.page]}>
     <div class={css.info}>
-      <a class={ui.link} href="/blog">
-        <Icon name="back" /> Blog
+      <a class={ui.link} href="/posts">
+        <Icon name="back" /> Posts
       </a>
       <PostDate publishedOn={publishedOn} />
     </div>
@@ -50,7 +50,7 @@ const { Content } = await render(post);
           <Icon name="next" />
         </a>
       )}
-      <a class={ui.link} href="/blog">
+      <a class={ui.link} href="/posts">
         <Icon name="back" /> 記事一覧に戻る
       </a>
     </div>
