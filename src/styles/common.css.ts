@@ -154,12 +154,12 @@ export const visuallyHidden = style({
 export const currentLabel = style({
   display: 'inline-flex',
   alignItems: 'center',
-  gap: space.sm,
+  gap: '.5em',
   color: colors.link,
   whiteSpace: 'nowrap',
   '::before': {
     content: '""',
-    width: '.5rem',
+    width: '.5em',
     aspectRatio: '1',
     borderRadius: '50%',
     backgroundColor: colors.primary,
