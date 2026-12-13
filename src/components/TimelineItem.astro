@@ -3,8 +3,8 @@ import Qiita from '@/images/qiita.svg';
 import Zenn from '@/images/zenn.svg';
 import type { Work } from '@/lib/content';
 import { currentPeriodLabel, sourceName, type TimelineEntry } from '@/lib/timeline';
-import { meta, visuallyHidden } from '@/styles/common.css';
 
+import DateRange from './DateRange.astro';
 import Icon from './Icon.astro';
 import * as css from './TimelineItem.css';
 
@@ -22,24 +22,10 @@ const showCurrentLabel = compact && period?.current;
 
 <div class:list={[css.row, compact ? css.compact : css.regular]}>
   {period ? (
-    <div class={meta}>
-      <time class={css.start} datetime={item.date}>
-        {item.date.replaceAll('-', '.')}
-      </time>
-      <span aria-hidden="true">–</span>
-      <span class={visuallyHidden}>から</span>
-      {period.endDate !== null && (
-        <time class={period.futureEnd ? css.future : css.start} datetime={period.endDate}>
-          {period.endDate.replaceAll('-', '.')}
-        </time>
-      )}
-      {period.futureEnd && <span class={visuallyHidden}>予定</span>}
-    </div>
+    <DateRange date={item.date} period={period} />
   ) : (
     <div class={css.metadata}>
-      <time class={meta} datetime={item.date}>
-        {item.date.replaceAll('-', '.')}
-      </time>
+      <DateRange date={item.date} />
       {source && (
         <span class={css.source}>
           {Logo ? (

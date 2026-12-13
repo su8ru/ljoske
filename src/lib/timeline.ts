@@ -1,4 +1,4 @@
-import { japanDate } from './date';
+import { currentFirst, getPeriod, japanDate, type DateRange, type Period } from './date';
 
 interface Entry {
   id: string;
@@ -14,12 +14,11 @@ interface Talk extends Entry {
 }
 
 interface Activity extends Entry {
-  data: Entry['data'] & {
-    description?: string;
-    date: string;
-    endDate?: string | null;
-    url?: string;
-  };
+  data: Entry['data'] &
+    DateRange & {
+      description?: string;
+      url?: string;
+    };
 }
 
 export interface TimelineEntry {
@@ -28,25 +27,13 @@ export interface TimelineEntry {
   title: string;
   description?: string;
   date: string;
-  period?: { endDate: string | null; current: boolean; futureEnd: boolean };
+  period?: Period;
   featured?: boolean;
   url?: string;
   workId?: string;
 }
 
 export const currentPeriodLabel = 'Now';
-
-function getPeriod({ date, endDate }: Activity['data'], today: string): TimelineEntry['period'] {
-  // 省略は単発の記録、null は終了未定の期間。
-  if (endDate === undefined) return undefined;
-  // 年月だけの期間は終了月の末日まで進行中とする。
-  const asOf = today.slice(0, date.length);
-  return {
-    endDate,
-    current: date <= asOf && (endDate === null || asOf <= endDate),
-    futureEnd: endDate !== null && asOf < endDate,
-  };
-}
 
 const kindOrder = { post: 0, talk: 1, activity: 2 };
 
@@ -95,9 +82,8 @@ export function buildTimeline(
     });
   }
   return items.sort((a, b) => {
-    if (a.period?.current && !b.period?.current) return -1;
-    if (b.period?.current && !a.period?.current) return 1;
     return (
+      currentFirst(a.period, b.period) ||
       b.date.localeCompare(a.date) ||
       kindOrder[a.kind] - kindOrder[b.kind] ||
       a.id.localeCompare(b.id, 'ja')

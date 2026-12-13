@@ -1,0 +1,34 @@
+---
+import { yearRange, type Period } from '@/lib/date';
+import { meta, visuallyHidden } from '@/styles/common.css';
+
+import * as css from './DateRange.css';
+
+interface Props {
+  date: string;
+  period?: Period;
+  yearOnly?: boolean;
+}
+
+const { date, period, yearOnly } = Astro.props;
+const range = { date, endDate: period?.endDate };
+const { date: start, endDate: end } = yearOnly ? yearRange(range) : range;
+---
+
+<span class={meta}>
+  <time class={end !== undefined ? css.recorded : undefined} datetime={start}>
+    {start.replaceAll('-', '.')}
+  </time>
+  {end !== undefined && (
+    <>
+      <span aria-hidden="true">–</span>
+      <span class={visuallyHidden}>から</span>
+      {end !== null && (
+        <time class={period?.futureEnd ? undefined : css.recorded} datetime={end}>
+          {end.replaceAll('-', '.')}
+        </time>
+      )}
+      {period?.futureEnd && <span class={visuallyHidden}>予定</span>}
+    </>
+  )}
+</span>

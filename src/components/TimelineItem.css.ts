@@ -42,9 +42,7 @@ export const related = style([
   sprinkles({ color: 'muted', gap: 'sm' }),
   { display: 'inline-flex', alignItems: 'center', width: 'fit-content' },
 ]);
-export const start = sprinkles({ color: 'ink' });
 export const current = style([currentLabel, type.small, { flexShrink: 0 }]);
-export const future = sprinkles({ color: 'muted' });
 export const currentTitle = style([
   sprinkles({ gap: 'base' }),
   { display: 'flex', alignItems: 'center' },
