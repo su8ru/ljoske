@@ -1,6 +1,6 @@
 # ljoske
 
-[su8ru.dev](https://su8ru.dev) の作品展示と活動記録。Astro で静的な HTML を生成する。原稿と画像はこのリポジトリで一緒に管理する。
+[su8ru.dev](https://su8ru.dev) の作品展示と活動記録。Astro で静的な HTML を生成する。作品とブログの原稿・画像はこのリポジトリで管理し、登壇資料は [slides](https://github.com/su8ru/slides) から取り込む。
 
 ## 手元で見る
 
@@ -23,6 +23,7 @@ pnpm run dev
 | 展示の列幅と上下のずらし方         | [SelectedWorks.css.ts](src/pages/_internal/SelectedWorks.css.ts)              |
 | 作品名・説明・種別・担当・画像     | [src/content/works](src/content/works) の各ディレクトリ                       |
 | 活動や外部記事                     | [activities.yaml](src/content/activities.yaml)                                |
+| Talks と Timeline の登壇資料       | [slides](https://github.com/su8ru/slides) の各原稿の `title` と `talk`        |
 | トップの Timeline に載せる項目     | 活動やブログの原稿に `featured: true` を指定                                  |
 | ブログの原稿                       | [src/content/posts](src/content/posts) の各ディレクトリ                       |
 | 基準色、文字組み・余白             | [palette.ts](src/styles/palette.ts)、[theme.css.ts](src/styles/theme.css.ts)  |
@@ -58,12 +59,12 @@ work: hupass
 作品一覧は日付の新しい順で、トップの掲載順は独立している。作品の追加や更新だけでは Timeline は変わらない。記録したい活動や外部記事を [activities.yaml](src/content/activities.yaml) に1件ずつ書く。ビルド時に Zenn や Qiita への問い合わせは発生しない。
 
 ```yaml
-timetable-talk:
-  title: 時間割アプリの設計について発表した
-  description: 時間割の小さなマスに、どの情報を残すかを話した。
+timetable-article:
+  title: 時間割アプリの設計について書いた
+  description: 時間割の小さなマスに、どの情報を残すかをまとめた。
   date: '2026-12-13'
   work: hupass
-  url: https://example.com/slides
+  url: https://example.com/article
 
 pixiv-internship:
   title: PIXIV SUMMER BOOTCAMP 2024
@@ -78,7 +79,7 @@ hokkaido-university:
   featured: true
 ```
 
-最上位のキーは重複しない ID にする。`date` には日付（`YYYY-MM-DD`）か年月（`YYYY-MM`）を書く。年月だけの記録は、同じ月の日付がある項目の後に並ぶ。`url` と `work` は省略できる。自サイトのブログ記事はここに転記しない。
+最上位のキーは重複しない ID にする。`date` には日付（`YYYY-MM-DD`）か年月（`YYYY-MM`）を書く。年月だけの記録は、同じ月の日付がある項目の後に並ぶ。`url` と `work` は省略できる。自サイトのブログ記事や登壇資料はここに転記しない。
 
 `description` は任意。トップ、Timeline 一覧、作品詳細の「関連する活動」で、タイトルの下に説明文が表示される。複数行にしたいときは `description: |` と書き、次の行から説明文を一段下げて書く。本文はプレーンテキストで、改行はそのまま表示される。
 
@@ -94,7 +95,16 @@ hokkaido-university:
 
 終了時期が決まったら `null` を開始日と同じ形式の日付に置き換える。未来の終了日は淡く表示し、終了日または終了月を過ぎたら開始年の欄に移る。判定はビルド時の日本時間に基づく。上の例では2027年4月以降に再ビルドすると、2023年の欄に移る。
 
-Timeline 一覧にはすべての活動と公開記事が並ぶ。トップには `featured: true` を指定した項目だけが同じ順に並ぶ。件数に上限はない。トップから外すときは `featured` の行を削除する。
+Timeline 一覧には活動、公開記事、登壇資料が並ぶ。同日なら記事、登壇、活動の順に表示する。トップには活動と公開記事のうち `featured: true` を指定した項目だけが同じ順に並ぶ。件数に上限はない。トップから外すときは `featured` の行を削除する。
+
+## 登壇資料を掲載する
+
+[Talks](http://localhost:4321/talks) と [Timeline](http://localhost:4321/timeline) は [slides の原稿](https://github.com/su8ru/slides#readme) に書いた発表情報を使う。`talk.listed: false` を指定すると一覧から外せる。`talk.work` に [作品](src/content/works) のディレクトリ名を指定すると、作品詳細にも発表が並ぶ。
+
+1. `slides` で `pnpm run cf:deploy` を実行し、資料・表紙・[talks.json](https://slides.su8ru.dev/talks.json) をまとめて公開する。
+2. ljoske の次のビルドで一覧が更新される。すぐに反映する場合は [CI の Run workflow](https://github.com/su8ru/ljoske/actions/workflows/ci.yml) で `main` を選ぶ。
+
+[一覧の取得](src/lib/talks.ts)は開発サーバー起動時とビルド時に行う。開発中に一覧を更新したらサーバーを再起動する。CI では取得失敗やデータの不備があれば公開前に停止する。
 
 ## 画面を調整する
 
@@ -124,11 +134,13 @@ export const caption = style([
 
 ```sh
 pnpm run check
-pnpm run typecheck
 pnpm run test
 pnpm run build
+pnpm run typecheck --noSync
 pnpm run preview --port 4322
 ```
+
+ビルド直後の型検査には `--noSync` を付けて、登壇資料の再取得を省く。型検査だけ実行するときは `pnpm run typecheck` を使う。
 
 Vite+ で整形・Lint と単体テスト、Astro で型検査と静的生成を行う。`pnpm run format` でコードを整形できる。記事や作品の Markdown は自動整形の対象外。
 
