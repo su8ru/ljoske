@@ -20,8 +20,8 @@ const featured = (await getTimeline()).filter((item) => item.featured);
         <h2 id="works" class={css.sectionTitle}>
           Works
         </h2>
-        <a href="/works" class={ui.link} aria-label="作品をすべて見る">
-          すべて見る <Icon name="next" />
+        <a href="/works" class={ui.link} aria-label="View All Works">
+          View All <Icon name="next" />
         </a>
       </div>
       <SelectedWorks />
@@ -32,8 +32,8 @@ const featured = (await getTimeline()).filter((item) => item.featured);
           <h2 id="timeline" class={css.sectionTitle}>
             Timeline
           </h2>
-          <a href="/timeline" class={ui.link} aria-label="活動をすべて見る">
-            すべて見る <Icon name="next" />
+          <a href="/timeline" class={ui.link} aria-label="View All Timeline Entries">
+            View All <Icon name="next" />
           </a>
         </div>
         <ol>

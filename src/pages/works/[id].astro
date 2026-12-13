@@ -71,7 +71,7 @@ const { Content } = await render(work);
     )}
     {related.length > 0 && (
       <section class={css.related}>
-        <h2 class={css.subtitle}>関連する活動</h2>
+        <h2 class={css.subtitle}>Timeline</h2>
         <ol>
           {related.map((item) => (
             <li>
@@ -83,7 +83,7 @@ const { Content } = await render(work);
     )}
     <div class={css.back}>
       <a href="/works" class={ui.link}>
-        <Icon name="back" /> 作品一覧に戻る
+        <Icon name="back" /> Works
       </a>
     </div>
   </article>
