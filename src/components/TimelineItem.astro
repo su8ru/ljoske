@@ -42,8 +42,11 @@ const showCurrentLabel = compact && period?.current;
       </time>
       {source && (
         <span class={css.source}>
-          {Logo && <Logo width="1.2em" height="1.2em" fill="currentColor" aria-hidden="true" />}
-          {source}
+          {Logo ? (
+            <Logo width="1.2em" height="1.2em" fill="currentColor" role="img" aria-label={source} />
+          ) : (
+            source
+          )}
         </span>
       )}
     </div>

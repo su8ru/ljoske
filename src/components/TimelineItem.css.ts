@@ -18,13 +18,13 @@ export const metadata = style([
   {
     display: 'grid',
     gridTemplateColumns: 'minmax(4.75rem, max-content) minmax(0, 1fr)',
-    alignItems: 'baseline',
+    alignItems: 'center',
   },
 ]);
 export const source = style([
   type.small,
-  sprinkles({ color: 'link', gap: 'xs' }),
-  { display: 'inline-flex', alignItems: 'center', overflowWrap: 'anywhere' },
+  sprinkles({ color: 'link' }),
+  { overflowWrap: 'anywhere' },
 ]);
 export const content = style([sprinkles({ gap: 'sm' }), { display: 'grid', minWidth: 0 }]);
 export const title = style([
