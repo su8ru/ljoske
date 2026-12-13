@@ -1,0 +1,118 @@
+zenn-web-specialized-boot-camp:
+  title: "２週間のインターンで SSR・CDN 環境下での A/B テスト基盤を構築してみた"
+  date: "2025-09-27"
+  featured: true
+  url: https://zenn.dev/huitgroup/articles/web-specialized-boot-camp
+
+ca-web-frontend:
+  title: "株式会社サイバーエージェント（インターン）"
+  description: "「2weeks Web フロントエンドエンジニア向け体験型インターンシップ」にて、株式会社 WinTicket で 2 週間の就業型インターンに参加しました。"
+  date: "2025-08"
+  featured: true
+
+zenn-marp-cli-lt-slide:
+  title: "爆速できれいな LT スライド作りを支える技術"
+  date: "2024-12-27"
+  featured: true
+  url: https://zenn.dev/huitgroup/articles/marp-cli-lt-slide
+
+pixiv-part-time:
+  title: "ピクシブ株式会社（アルバイト）"
+  description: "学生アルバイト・内定者アルバイトとして、イラスト・マンガ・小説コミュニケーションサービスの開発に携わっています。"
+  date: "2024-12"
+  endDate: null
+  featured: true
+
+zenn-diver-osint-ctf-writeup:
+  title: "[HUIT] DIVER OSINT CTF Writeup"
+  date: "2024-10-29"
+  url: https://zenn.dev/huitgroup/articles/diver-osint-ctf-writeup
+
+zenn-yapc-hakodate-2024:
+  title: "YAPC::Hakodate 2024 に参加したら最高だった！"
+  date: "2024-10-13"
+  url: https://zenn.dev/huitgroup/articles/yapc-hakodate-2024
+
+pixiv-summer-bootcamp:
+  title: "PIXIV SUMMER BOOTCAMP 2024"
+  description: "pixiv（イラスト・マンガ・小説）フロントエンドコースとして、8日間の季節インターンに参加しました。"
+  date: "2024-09"
+  featured: true
+
+hokkaido-univ:
+  title: "北海道大学 工学部 情報エレクトロニクス学科 電気電子工学コース"
+  date: "2023-04"
+  endDate: "2027-03"
+  featured: true
+
+qiita-bb4d497a1652e693343d:
+  title: "Qiita ユーザーページの RSS に件数制限がついたので、API から RSS に変換する Cloudflare Workers を作った"
+  date: "2022-04-13"
+  url: https://qiita.com/su8ru/items/bb4d497a1652e693343d
+  work: su8ru-dev-old
+
+zenn-cappuccino-system:
+  title: "文化祭入退場・混雑管理システム \"CAPPUCCINO\" 開発・運用記"
+  date: "2021-11-24"
+  url: https://zenn.dev/su8ru/articles/cappuccino-system
+  work: cappuccino
+
+zenn-vultr-nginx-proxy-frourio:
+  title: "月 5.5ドルで使える Vultr で nginx-proxy を構築して frourio を Docker で動かす！"
+  date: "2021-01-10"
+  url: https://zenn.dev/su8ru/articles/vultr-nginx-proxy-frourio
+
+zenn-try-prisma-frourio-login:
+  title: "最近話題の TS 製 ORM「Prisma 2」でログイン処理を試してみたら超快適だった"
+  date: "2020-12-24"
+  url: https://zenn.dev/su8ru/articles/try-prisma-frourio-login
+
+zenn-deploy-to-conoha-wing:
+  title: "ConoHa WING に GitHub Actions でデプロイしよう！"
+  date: "2020-12-19"
+  url: https://zenn.dev/su8ru/articles/deploy-to-conoha-wing
+
+zenn-best-dev-env-with-x1c-and-egpu:
+  title: "ThinkPad と外付け GPU で最高のおうち開発環境をつくる"
+  date: "2020-12-08"
+  url: https://zenn.dev/su8ru/articles/best-dev-env-with-x1c-and-egpu
+
+qiita-c52b3e3b80edbc0363fa:
+  title: "frourio × aspida で 4 種類のバリデーションを実装する"
+  date: "2020-11-15"
+  url: https://qiita.com/su8ru/items/c52b3e3b80edbc0363fa
+
+qiita-5f06dd45ed14117c291f:
+  title: "frourio でログイン処理などを行える Hooks を定義する"
+  date: "2020-11-10"
+  url: https://qiita.com/su8ru/items/5f06dd45ed14117c291f
+
+zenn-aspida-api-definition-to-package:
+  title: "aspida の API 定義をパッケージ化する"
+  date: "2020-10-24"
+  url: https://zenn.dev/su8ru/articles/aspida-api-definition-to-package
+
+qiita-e4ba6fd311ee3905d174:
+  title: "frourio でサクッと API 型定義 & コントローラーを書く"
+  date: "2020-09-25"
+  url: https://qiita.com/su8ru/items/e4ba6fd311ee3905d174
+
+qiita-08d4222af6ddb8eb218b:
+  title: "frourio でフロントエンドとバックエンドを一緒に静的型検査する"
+  date: "2020-09-17"
+  url: https://qiita.com/su8ru/items/08d4222af6ddb8eb218b
+
+qiita-608fc73f1d1684b5bc53:
+  title: "GitHub の芝生の色を戻す"
+  date: "2020-06-24"
+  url: https://qiita.com/su8ru/items/608fc73f1d1684b5bc53
+
+qiita-b56c8d3860cabe1a890d:
+  title: "aspida でパスに特殊記号を使う"
+  date: "2020-06-19"
+  url: https://qiita.com/su8ru/items/b56c8d3860cabe1a890d
+
+qiita-41341643a7e71b1cf6e9:
+  title: "GitHub Actions で ConoHa WING にデプロイしてみた"
+  date: "2019-11-06"
+  url: https://qiita.com/su8ru/items/41341643a7e71b1cf6e9
