@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+
+import type { Work } from '@/lib/content';
+
+import Icon from './Icon.astro';
+import WorkCredits from './WorkCredits.astro';
+import * as css from './WorkPreview.css';
+
+interface Props {
+  work: Work;
+  heading: 'h2' | 'h3';
+}
+
+const { work, heading: Heading } = Astro.props;
+const { title, date, images, description } = work.data;
+const cover = images[0];
+---
+
+<a href={`/works/${work.id}`} class={css.preview}>
+  <div class={css.frame}>
+    <Image
+      src={cover.src}
+      alt={cover.alt}
+      class={css.image}
+      widths={[360, 540, 720, 960, 1280]}
+      sizes="auto, (min-width: 46rem) 50vw, 100vw"
+      loading="lazy"
+      quality={86}
+    />
+  </div>
+  <div class={css.caption}>
+    <div class={css.heading}>
+      <Heading class={css.title}>{title}</Heading>
+      <div class={css.arrow}>
+        <Icon name="next" />
+      </div>
+    </div>
+    <p class={css.detail}>
+      <time class={css.year} datetime={date.slice(0, 4)}>
+        {date.slice(0, 4)}
+      </time>
+      <span>{description}</span>
+    </p>
+    <WorkCredits work={work} />
+  </div>
+</a>

@@ -1,0 +1,25 @@
+---
+import WorkPreview from '@/components/WorkPreview.astro';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import { getWorks } from '@/lib/content';
+import * as ui from '@/styles/common.css';
+
+import * as css from './_internal/index.css';
+
+const works = await getWorks();
+---
+
+<SiteLayout title="Works" description="すばるが制作に携わったウェブサイトやアプリ、ゲームなど。">
+  <div class:list={[ui.wrap, ui.page]}>
+    <div class={ui.pageHead}>
+      <h1 class={ui.pageTitle}>Works</h1>
+    </div>
+    <ul class={css.works}>
+      {works.map((work) => (
+        <li>
+          <WorkPreview work={work} heading="h2" />
+        </li>
+      ))}
+    </ul>
+  </div>
+</SiteLayout>

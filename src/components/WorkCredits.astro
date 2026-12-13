@@ -1,0 +1,35 @@
+---
+import type { Work } from '@/lib/content';
+import { visuallyHidden } from '@/styles/common.css';
+
+import * as css from './WorkCredits.css';
+
+interface Props {
+  work: Work;
+}
+
+const { type, role } = Astro.props.work.data;
+---
+
+<dl class={css.credits}>
+  <div>
+    <dt class={visuallyHidden}>種別</dt>
+    <dd>
+      <span class={css.hash} aria-hidden="true">
+        #
+      </span>
+      {type}
+    </dd>
+  </div>
+  {role && (
+    <div>
+      <dt class={visuallyHidden}>担当</dt>
+      <dd>
+        <span class={css.hash} aria-hidden="true">
+          #
+        </span>
+        {role}
+      </dd>
+    </div>
+  )}
+</dl>
