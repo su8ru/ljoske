@@ -1,4 +1,6 @@
 ---
+import Qiita from '@/images/qiita.svg';
+import Zenn from '@/images/zenn.svg';
 import type { Work } from '@/lib/content';
 import { currentPeriodLabel, sourceName, type TimelineEntry } from '@/lib/timeline';
 import { meta, visuallyHidden } from '@/styles/common.css';
@@ -14,6 +16,7 @@ interface Props {
 const { item, work, compact } = Astro.props;
 const { period } = item;
 const source = sourceName(item);
+const Logo = source === 'Zenn' ? Zenn : source === 'Qiita' ? Qiita : undefined;
 const showCurrentLabel = compact && period?.current;
 ---
 
@@ -37,7 +40,12 @@ const showCurrentLabel = compact && period?.current;
       <time class={meta} datetime={item.date}>
         {item.date.replaceAll('-', '.')}
       </time>
-      {source && <span class={css.source}>{source}</span>}
+      {source && (
+        <span class={css.source}>
+          {Logo && <Logo width="1.2em" height="1.2em" fill="currentColor" aria-hidden="true" />}
+          {source}
+        </span>
+      )}
     </div>
   )}
   <div class={css.content}>

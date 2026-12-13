@@ -23,8 +23,8 @@ export const metadata = style([
 ]);
 export const source = style([
   type.small,
-  sprinkles({ color: 'link' }),
-  { overflowWrap: 'anywhere' },
+  sprinkles({ color: 'link', gap: 'xs' }),
+  { display: 'inline-flex', alignItems: 'center', overflowWrap: 'anywhere' },
 ]);
 export const content = style([sprinkles({ gap: 'sm' }), { display: 'grid', minWidth: 0 }]);
 export const title = style([
