@@ -3,7 +3,7 @@ import '@fontsource-variable/outfit';
 import '@fontsource-variable/noto-sans-jp';
 import '@/styles/global.css';
 import Avatar from '@/components/Avatar.astro';
-import Icon from '@/components/Icon.astro';
+import SocialLink from '@/components/SocialLink.astro';
 import * as ui from '@/styles/common.css';
 
 import * as css from './SiteLayout.css';
@@ -87,10 +87,7 @@ const links = [
         <a href="/" class={ui.link}>
           <Avatar width={36} />© subaru
         </a>
-        <a href="mailto:contact@su8ru.dev" class={ui.link}>
-          <Icon name="mail" />
-          contact@su8ru.dev
-        </a>
+        <SocialLink service="twitter" />
       </div>
       <p class={css.credit}>
         icon by{' '}
