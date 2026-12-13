@@ -8,14 +8,25 @@ const post = {
   data: { title: '時間割のデザイン', publishedOn: date, work: { id: 'timetable' } },
 };
 const activity = {
-  id: 'talk',
-  data: { title: 'LT', date: '2026-12-14', url: 'https://example.com/slides' },
+  id: 'contest',
+  data: { title: 'コンテスト', date: '2026-12-14', url: 'https://example.com/contest' },
+};
+const talk = {
+  id: '261213-lt',
+  data: {
+    title: '時間割の設計',
+    date,
+    event: '合同 LT 会 #1',
+    url: 'https://slides.su8ru.dev/261213-lt',
+    work: { id: 'timetable' },
+  },
 };
 
-test('活動と公開記事を日付の降順でそれぞれ1件ずつ表示する', () => {
+test('活動、公開記事、登壇を日付の降順でそれぞれ1件ずつ表示する', () => {
   const draft = { id: 'draft', data: { title: '草稿' } };
-  expect(buildTimeline([post, draft], [activity])).toEqual([
-    { kind: 'activity', id: 'talk', title: 'LT', date: '2026-12-14', url: activity.data.url },
+  const items = buildTimeline([post, draft], [activity], [talk]);
+  expect(items).toEqual([
+    { kind: 'activity', id: 'contest', ...activity.data },
     {
       kind: 'post',
       id: 'note',
@@ -24,18 +35,38 @@ test('活動と公開記事を日付の降順でそれぞれ1件ずつ表示す�
       url: '/blog/note',
       workId: 'timetable',
     },
+    {
+      kind: 'talk',
+      id: talk.id,
+      title: talk.data.title,
+      description: talk.data.event,
+      date,
+      url: talk.data.url,
+      workId: 'timetable',
+    },
   ]);
+  expect(items.map(sourceName)).toEqual(['example.com', 'Blog', 'Talks']);
 });
 
-test('同日は記事、活動の順で、それぞれ入力順にかかわらず ID 順になる', () => {
+test('同日は記事、登壇、活動の順で、それぞれ入力順にかかわらず ID 順になる', () => {
   const posts = [post, { ...post, id: 'album' }];
+  const talks = [talk, { ...talk, id: '261213-astro' }];
   const activities = [
-    { id: 'talk', data: { title: '発表', date } },
+    { id: 'entry', data: { title: '参加', date } },
     { id: 'award', data: { title: '受賞', date } },
   ];
-  const items = buildTimeline(posts, activities);
-  expect(items.map((item) => item.id)).toEqual(['album', 'note', 'award', 'talk']);
-  expect(buildTimeline(posts.toReversed(), activities.toReversed())).toEqual(items);
+  const items = buildTimeline(posts, activities, talks);
+  expect(items.map((item) => item.id)).toEqual([
+    'album',
+    'note',
+    '261213-astro',
+    '261213-lt',
+    'award',
+    'entry',
+  ]);
+  expect(buildTimeline(posts.toReversed(), activities.toReversed(), talks.toReversed())).toEqual(
+    items,
+  );
 });
 
 test('説明を書いた活動だけに、改行を含めて説明文を引き継ぐ', () => {
@@ -46,6 +77,7 @@ test('説明を書いた活動だけに、改行を含めて説明文を引き�
       { ...activity, data: { ...activity.data, description } },
       { id: 'event', data: { title: '参加', date: '2026-12-12' } },
     ],
+    [],
   );
   expect(items.map((item) => item.description)).toEqual([description, undefined, undefined]);
 });
@@ -57,8 +89,9 @@ test('トップ用に選んだ公開記事と活動を引き継ぎ、下書き�
       { id: 'draft', data: { title: '草稿', featured: true } },
     ],
     [activity, { id: 'entry', data: { title: '入学', date: '2023-04', featured: true } }],
+    [talk],
   );
-  expect(items.map((item) => item.id)).toEqual(['talk', 'note', 'entry']);
+  expect(items.map((item) => item.id)).toEqual(['contest', 'note', talk.id, 'entry']);
   expect(items.filter((item) => item.featured).map((item) => item.id)).toEqual(['note', 'entry']);
 });
 
@@ -73,6 +106,7 @@ test('年月だけの活動は同じ月の日付付きの項目に続けて表�
         data: { title: '記事', date: '2026-11-30', url: 'https://qiita.com/example' },
       },
     ],
+    [],
   );
   expect(items.map((item) => [item.date, sourceName(item)])).toEqual([
     ['2026-12-13', 'Blog'],
@@ -87,7 +121,7 @@ test('在学中の経歴は先頭に1件だけ表示し、終了月を過ぎた�
     id: 'school',
     data: { title: '大学', date: '2023-04', endDate: '2027-03', featured: true },
   };
-  const at = (time: string) => buildTimeline([post], [school], new Date(time));
+  const at = (time: string) => buildTimeline([post], [school], [], new Date(time));
   const current = at('2026-12-13T04:00:00Z');
   expect(current.map((item) => item.id)).toEqual(['school', 'note']);
   expect(current[0]).toMatchObject({
@@ -106,7 +140,7 @@ test('終了日を省いた単発の記録と null を指定した終了未定�
     { id: 'event', data: { title: '登壇', date: '2025-05' } },
     { id: 'team', data: { title: '所属', date: '2023-04', endDate: null, featured: true } },
   ];
-  const at = (time: string) => buildTimeline([], entries, new Date(time));
+  const at = (time: string) => buildTimeline([], entries, [], new Date(time));
   expect(at('2023-03-31T14:59:59Z')[1]?.period?.current).toBe(false);
   for (const time of ['2023-03-31T15:00:00Z', '2030-04-01T00:00:00Z']) {
     const [team, event] = at(time);
@@ -125,7 +159,7 @@ test('日単位の期間は日本時間で開始日と終了日を含む', () =>
     data: { title: 'イベント', date: '2026-12-13', endDate: '2026-12-14' },
   };
   const currentAt = (time: string) =>
-    buildTimeline([], [event], new Date(time))[0]?.period?.current;
+    buildTimeline([], [event], [], new Date(time))[0]?.period?.current;
   expect(currentAt('2026-12-12T14:59:59Z')).toBe(false);
   expect(currentAt('2026-12-12T15:00:00Z')).toBe(true);
   expect(currentAt('2026-12-14T14:59:59Z')).toBe(true);

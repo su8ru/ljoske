@@ -1,0 +1,57 @@
+---
+import Icon from '@/components/Icon.astro';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import { getTalks } from '@/lib/content';
+import * as ui from '@/styles/common.css';
+
+import * as css from './_internal/talks.css';
+
+const years = Map.groupBy(await getTalks(), ({ data }) => data.date.slice(0, 4));
+---
+
+<SiteLayout
+  title="Talks"
+  description="すばるが勉強会やカンファレンスで発表したスライドの一覧です。"
+>
+  <div class:list={[ui.wrap, ui.page]}>
+    <div class={ui.pageHead}>
+      <h1 class={ui.pageTitle}>Talks</h1>
+      <nav aria-label="発表年を選択" class={ui.jump}>
+        {Array.from(years.keys(), (year) => (
+          <a href={`#year-${year}`} class={ui.link}>
+            {year}
+          </a>
+        ))}
+      </nav>
+    </div>
+    <ol class={css.gallery}>
+      {Array.from(years, ([year, talks]) =>
+        talks.map(({ data }, index) => (
+          <li class={ui.mobileDivider}>
+            <a class={css.talk} id={index === 0 ? `year-${year}` : undefined} href={data.url}>
+              <img
+                class={css.cover}
+                src={data.image}
+                alt=""
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class={css.caption}>
+                <div class={css.metadata}>
+                  <time class:list={[ui.meta, ui.targetMarker]} datetime={data.date}>
+                    {data.date.replaceAll('-', '.')}
+                  </time>
+                  <Icon name="external" size="1em" />
+                </div>
+                <h2 class={css.title}>{data.title}</h2>
+                <p class={css.event}>{data.event}</p>
+              </div>
+            </a>
+          </li>
+        )),
+      )}
+    </ol>
+  </div>
+</SiteLayout>

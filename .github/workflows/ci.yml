@@ -27,11 +27,12 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - run: pnpm install --frozen-lockfile
       - run: pnpm run check
-      - run: pnpm run typecheck
       - run: pnpm run test
       - run: pnpm run build
         env:
           SITE_URL: ${{ github.event_name == 'pull_request' && format('https://pr-{0}-ljoske.su8ru.workers.dev', github.event.number) || vars.SITE_URL }}
+      # ビルドで生成した型を使い、登壇資料の一覧を再取得しない。
+      - run: pnpm run typecheck --noSync
       - run: pnpm exec wrangler deploy --dry-run
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: &publish >-

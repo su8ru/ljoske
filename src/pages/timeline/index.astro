@@ -15,12 +15,12 @@ const sectionId = (label: string) => (label === '現在' ? 'current' : `year-${l
 
 <SiteLayout
   title="Timeline"
-  description="すばるの経歴と活動記録。大学での在学期間やインターン、ブログや Zenn、Qiita に書いた記事をまとめています。"
+  description="すばるの経歴と活動記録。大学での在学期間やインターン、登壇資料、ブログや Zenn、Qiita に書いた記事をまとめています。"
 >
   <div class:list={[ui.wrap, ui.page]}>
     <div class={ui.pageHead}>
       <h1 class={ui.pageTitle}>Timeline</h1>
-      <nav aria-label="時期を選択" class={css.jump}>
+      <nav aria-label="時期を選択" class={ui.jump}>
         {Array.from(groups.keys(), (label) => (
           <a href={`#${sectionId(label)}`} class={ui.link}>
             {label}

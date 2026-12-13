@@ -9,6 +9,10 @@ interface Post extends Entry {
   data: Entry['data'] & { publishedOn?: string };
 }
 
+interface Talk extends Entry {
+  data: Entry['data'] & { date: string; event: string; url: string };
+}
+
 interface Activity extends Entry {
   data: Entry['data'] & {
     description?: string;
@@ -20,7 +24,7 @@ interface Activity extends Entry {
 
 export interface TimelineEntry {
   id: string;
-  kind: 'post' | 'activity';
+  kind: 'post' | 'talk' | 'activity';
   title: string;
   description?: string;
   date: string;
@@ -42,9 +46,12 @@ function getPeriod({ date, endDate }: Activity['data'], today: string): Timeline
   };
 }
 
+const kindOrder = { post: 0, talk: 1, activity: 2 };
+
 export function buildTimeline(
   posts: readonly Post[],
   activities: readonly Activity[],
+  talks: readonly Talk[],
   now = new Date(),
 ): TimelineEntry[] {
   const today = japanDate.format(now);
@@ -74,11 +81,24 @@ export function buildTimeline(
       workId: data.work?.id,
     });
   }
+  for (const { id, data } of talks) {
+    items.push({
+      id,
+      kind: 'talk',
+      title: data.title,
+      description: data.event,
+      date: data.date,
+      url: data.url,
+      workId: data.work?.id,
+    });
+  }
   return items.sort((a, b) => {
     if (a.period?.current && !b.period?.current) return -1;
     if (b.period?.current && !a.period?.current) return 1;
     return (
-      b.date.localeCompare(a.date) || b.kind.localeCompare(a.kind) || a.id.localeCompare(b.id, 'ja')
+      b.date.localeCompare(a.date) ||
+      kindOrder[a.kind] - kindOrder[b.kind] ||
+      a.id.localeCompare(b.id, 'ja')
     );
   });
 }
@@ -86,6 +106,7 @@ export function buildTimeline(
 export function sourceName(item: TimelineEntry): string | undefined {
   if (!item.url) return undefined;
   if (item.kind === 'post') return 'Blog';
+  if (item.kind === 'talk') return 'Talks';
   const { hostname } = new URL(item.url);
   if (hostname === 'zenn.dev') return 'Zenn';
   if (hostname === 'qiita.com') return 'Qiita';
