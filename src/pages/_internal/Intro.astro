@@ -1,8 +1,8 @@
 ---
 import Avatar from '@/components/Avatar.astro';
-import Icon from '@/components/Icon.astro';
+import SocialLink from '@/components/SocialLink.astro';
 import { pleiades, portraitLayout } from '@/lib/pleiades';
-import { link, period } from '@/styles/common.css';
+import { period } from '@/styles/common.css';
 import { colors } from '@/styles/theme.css';
 
 import * as css from './Intro.css';
@@ -35,15 +35,10 @@ const viewBox = `${-radius} ${-radius} ${radius * 2} ${radius * 2}`;
       をつくっています。フロントエンドと、細部までルールが揃った UI が好きです。
     </p>
     <div class={css.links}>
-      <a class={link} href="https://github.com/su8ru">
-        <Icon name="github" /> GitHub <Icon name="external" size="1em" />
-      </a>
-      <a class={link} href="https://zenn.dev/su8ru">
-        Zenn <Icon name="external" size="1em" />
-      </a>
-      <a class={link} href="https://qiita.com/su8ru">
-        Qiita <Icon name="external" size="1em" />
-      </a>
+      <SocialLink service="twitter" />
+      <SocialLink service="github" />
+      <SocialLink service="zenn" />
+      <SocialLink service="sizu" />
     </div>
   </div>
 </div>

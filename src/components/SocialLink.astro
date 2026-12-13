@@ -1,0 +1,44 @@
+---
+import Icon from '@/components/Icon.astro';
+import GitHub from '@/images/github.svg';
+import Sizu from '@/images/sizu.svg';
+import Twitter from '@/images/twitter.svg';
+import Zenn from '@/images/zenn.svg';
+import { link } from '@/styles/common.css';
+
+const profiles = {
+  twitter: {
+    logo: Twitter,
+    href: 'https://x.com/su8ru_n',
+    label: '@su8ru_n',
+    ariaLabel: 'Twitter @su8ru_n',
+  },
+  github: { logo: GitHub, href: 'https://github.com/su8ru', label: 'GitHub' },
+  zenn: { logo: Zenn, href: 'https://zenn.dev/su8ru', label: 'Zenn' },
+  sizu: {
+    logo: Sizu,
+    href: 'https://sizu.me/su8ru',
+    label: 'しずみー',
+    ariaLabel: 'しずみー（しずかなインターネット）',
+  },
+};
+
+interface Props {
+  service: keyof typeof profiles;
+}
+
+const profile = profiles[Astro.props.service];
+const { logo: Logo, href, label } = profile;
+---
+
+<a
+  class={link}
+  href={href}
+  target="_blank"
+  rel="noopener"
+  aria-label={'ariaLabel' in profile ? profile.ariaLabel : undefined}
+>
+  <Logo width="1.2em" height="1.2em" fill="currentColor" aria-hidden="true" />
+  {label}
+  <Icon name="external" size="1em" />
+</a>

@@ -46,12 +46,20 @@ export const avatar = style({
 });
 
 export const copy = style({
+  containerType: 'inline-size',
   gridColumn: '1/-1',
   '@media': { [wide]: { gridColumn: '1', alignSelf: 'start' } },
 });
 export const bio = style([type.lead, { textWrap: 'pretty' }]);
 export const phrase = style({ display: 'inline-block' });
 export const links = style([
-  sprinkles({ columnGap: { base: 'base', wide: 'xl' }, marginBlockStart: 'md' }),
-  { display: 'flex', alignItems: 'center', flexWrap: 'wrap' },
+  sprinkles({ columnGap: 'lg', marginBlockStart: 'md' }),
+  {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(2, max-content)',
+    '@container': {
+      '(width >= 32rem)': { gridTemplateColumns: 'repeat(4, max-content)' },
+      '(width < 17rem)': { gridTemplateColumns: '1fr' },
+    },
+  },
 ]);
