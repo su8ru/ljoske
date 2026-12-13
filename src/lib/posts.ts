@@ -68,13 +68,34 @@ function inlineText(node: MdastNode): string {
   return 'children' in node ? node.children.map(inlineText).join('') : '';
 }
 
-export function getPostExcerpt(body = '') {
-  const paragraphs: string[] = [];
+function* postParagraphs(body = '') {
   for (const node of markdownToMdast(body).children) {
     if (node.type !== 'paragraph') continue;
     const text = inlineText(node).replace(/\s+/g, ' ').trim();
-    if (text) paragraphs.push(text);
-    if (paragraphs.length === 3) break;
+    if (text) yield text;
   }
-  return paragraphs.join(' ') || undefined;
+}
+
+export function getPostExcerpt(body?: string) {
+  return postParagraphs(body).take(3).toArray().join(' ') || undefined;
+}
+
+const graphemes = new Intl.Segmenter('ja', { granularity: 'grapheme' });
+const listExcerptLimit = 200;
+
+export function getPostListExcerpt(body?: string) {
+  const text = postParagraphs(body).toArray().join('\u3000');
+  if (!text) return undefined;
+
+  const chars = Iterator.from(graphemes.segment(text))
+    .take(listExcerptLimit + 1)
+    .map(({ segment }) => segment)
+    .toArray();
+  if (chars.length <= listExcerptLimit) return text;
+  return (
+    chars
+      .slice(0, listExcerptLimit - 1)
+      .join('')
+      .trimEnd() + '…'
+  );
 }

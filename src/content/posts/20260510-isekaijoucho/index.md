@@ -1,6 +1,7 @@
 ---
 title: ヰ世界情緒と出会った
 publishedOn: "2026-05-10"
+sizumeUrl: https://sizu.me/su8ru/posts/3bnu7rv5d5f7
 work: project-canvas
 ---
 
@@ -24,7 +25,7 @@ work: project-canvas
 
 当時は「ヰ世界情緒」のワードを出すのが難しかったので、以前から知っていた花譜についての衝撃を吐き出したのが ↓ です。（個人的にはだいぶ恥ずかしいんですが、周囲からはなぜか評価が高く……）
 
-[花譜と再会した｜su8ru](https://sizu.me/su8ru/posts/6h6eahntzva7)
+[花譜と再会した｜su8ru](/posts/20240116-kaf)
 
 （このレポのタイトルは ↑ をちょっっっとだけ意識しています）
 
@@ -32,9 +33,9 @@ work: project-canvas
 
 個人的には「**再会**」と「**異世界転調リクヱスト**」がどハマりでした。
 
-> えぇ……　声やっば……　これ一人…？？
+> えぇ…… 声やっば…… これ一人…？？
 
-（初めてヰ世界情緒の歌声を聞いた人　おそらく全員が抱く感想）
+（初めてヰ世界情緒の歌声を聞いた人 おそらく全員が抱く感想）
 
 ---
 
@@ -145,7 +146,7 @@ OE3 に弾丸で行って、帰りの羽田空港でキャンディライブ3 �
   &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/2054918692954386579">2026年5月14日</a>
 </blockquote>
 
-**ARCADIA** - **ANGELIC** - **ETERNAL** メドレー、やばすぎないか？？傘持った！！？！？　それぞれのライブで最後にまとっていた衣装とともに歌ってくれて、ありがとう……。あの日の延長線上に「いま」があることを実感させてくれます。
+**ARCADIA** - **ANGELIC** - **ETERNAL** メドレー、やばすぎないか？？傘持った！！？！？ それぞれのライブで最後にまとっていた衣装とともに歌ってくれて、ありがとう……。あの日の延長線上に「いま」があることを実感させてくれます。
 
 Capullo、AnimaⅢ ぶりの邂逅。ペンライト振れないがち。
 
@@ -213,9 +214,5 @@ DAY-2 は逆に原点に帰る Anima Re:birth。**物語りのワルツ** から
 <iframe src="https://www.youtube-nocookie.com/embed/DcjOhUltqTo" title="また、ここから" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 
 （ぜひ Virtual Ties をクリアしてから聴いてね！）
-
----
-
-初出：[しずかなインターネット](https://sizu.me/su8ru/posts/3bnu7rv5d5f7)（2026年5月10日）
 
 <script async src="https://platform.twitter.com/widgets.js"></script>

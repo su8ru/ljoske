@@ -1,6 +1,6 @@
 import { expect, test } from 'vite-plus/test';
 
-import { getPostExcerpt, getPostId, selectPosts } from './posts';
+import { getPostExcerpt, getPostId, getPostListExcerpt, selectPosts } from './posts';
 
 test('公開記事と下書きのディレクトリ名をそのまま記事 ID にする', () => {
   expect(getPostId('20260510-isekaijoucho/index.md', '2026-05-10')).toBe('20260510-isekaijoucho');
@@ -66,4 +66,17 @@ test('見出しや画像、引用を除き、本文の先頭3段落を抜粋す�
 test('3段落に満たない場合はある分だけ使い、本文がなければ抜粋を作らない', () => {
   expect(getPostExcerpt('ひとこと。')).toBe('ひとこと。');
   expect(getPostExcerpt('![写真](./photo.webp)')).toBeUndefined();
+});
+
+test('記事一覧では4段落目以降も使い、段落の間だけ全角スペースを入れる', () => {
+  expect(getPostListExcerpt('一\n行\n\n二\n\n![写真](./photo.webp)\n\n三\n\n四')).toBe(
+    '一 行\u3000二\u3000三\u3000四',
+  );
+  expect(getPostListExcerpt('## 見出し')).toBeUndefined();
+});
+
+test('記事一覧は省略記号を含めて200文字に収め、絵文字の途中で切らない', () => {
+  const prefix = 'あ'.repeat(198) + '👩‍💻';
+  expect(getPostListExcerpt(prefix + 'い')).toBe(prefix + 'い');
+  expect(getPostListExcerpt(prefix + 'いう')).toBe(prefix + '…');
 });
