@@ -1,0 +1,16 @@
+---
+import { marker, meta } from '@/styles/common.css';
+
+interface Props {
+  publishedOn?: string;
+}
+const { publishedOn } = Astro.props;
+---
+
+{publishedOn ? (
+  <time class={meta} datetime={publishedOn}>
+    {publishedOn.replaceAll('-', '.')}
+  </time>
+) : (
+  <span class={marker}>下書き</span>
+)}

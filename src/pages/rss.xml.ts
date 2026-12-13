@@ -1,0 +1,23 @@
+import rss from '@astrojs/rss';
+import type { APIRoute } from 'astro';
+
+import { getPosts } from '@/lib/content';
+
+export const GET: APIRoute = async ({ site }) => {
+  if (!site) throw new Error('RSS の生成には site の設定が必要です。');
+  const posts = await getPosts(false);
+
+  return rss({
+    site,
+    title: 'Blog | su8ru.dev',
+    description: 'すばるの制作メモと技術記事',
+    trailingSlash: false,
+    customData: '<language>ja</language>',
+    items: posts.map(({ id, data }) => ({
+      title: data.title,
+      description: data.summary,
+      link: `/blog/${id}`,
+      pubDate: new Date(`${data.publishedOn}T00:00:00+09:00`),
+    })),
+  });
+};

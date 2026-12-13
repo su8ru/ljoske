@@ -1,0 +1,52 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { render } from 'astro:content';
+
+import Icon from '@/components/Icon.astro';
+import Prose from '@/components/Prose.astro';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import { getPosts, getWorks, requireWork } from '@/lib/content';
+import * as ui from '@/styles/common.css';
+
+import * as css from './_internal/blog.css';
+import PostDate from './_internal/Date.astro';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { post } = Astro.props;
+const { title, summary, publishedOn, work } = post.data;
+const related = work ? requireWork(await getWorks(), work.id, `posts/${post.id}`) : undefined;
+const { Content } = await render(post);
+---
+
+<SiteLayout title={title} description={summary} plain noIndex={!publishedOn}>
+  <div class:list={[ui.reading, ui.page]}>
+    <div class={css.info}>
+      <a class={ui.link} href="/blog">
+        <Icon name="back" /> Blog
+      </a>
+      <PostDate publishedOn={publishedOn} />
+    </div>
+    <article>
+      <h1 class={css.title}>{title}</h1>
+      <Prose>
+        <Content />
+      </Prose>
+    </article>
+    <div class={css.below}>
+      {related && (
+        <a class={ui.link} href={`/works/${related.id}`}>
+          関連作品　{related.data.title}
+          <Icon name="next" />
+        </a>
+      )}
+      <a class={ui.link} href="/blog">
+        <Icon name="back" /> 記事一覧に戻る
+      </a>
+    </div>
+  </div>
+</SiteLayout>
