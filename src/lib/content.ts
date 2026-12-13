@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-import { getPostExcerpt, selectPosts } from './posts';
+import { selectPosts } from './posts';
 import { buildTimeline } from './timeline';
 
 export type Work = CollectionEntry<'works'>;
@@ -26,8 +26,7 @@ export function requireWork(works: Work[], id: string, source: string): Work {
 }
 
 export async function getPosts(includeDrafts = import.meta.env.DEV) {
-  const posts = selectPosts(await getCollection('posts'), { includeDrafts });
-  return posts.map((post) => ({ ...post, excerpt: getPostExcerpt(post.body) }));
+  return selectPosts(await getCollection('posts'), { includeDrafts });
 }
 
 const sources = { post: 'posts', activity: 'activities', talk: 'talks' };

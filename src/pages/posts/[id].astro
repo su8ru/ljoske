@@ -7,6 +7,7 @@ import Prose from '@/components/Prose.astro';
 import Sizu from '@/images/sizu.svg';
 import SiteLayout from '@/layouts/SiteLayout.astro';
 import { getPosts, getWorks, requireWork } from '@/lib/content';
+import { getPostExcerpt } from '@/lib/posts';
 import * as ui from '@/styles/common.css';
 
 import PostDate from './_internal/Date.astro';
@@ -26,7 +27,7 @@ const { Content } = await render(post);
 
 <SiteLayout
   title={title}
-  description={post.excerpt}
+  description={getPostExcerpt(post.body)}
   ogImage={`/og/posts/${post.id}.png`}
   plain
   noIndex={!publishedOn}

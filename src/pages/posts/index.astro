@@ -3,12 +3,17 @@ import Icon from '@/components/Icon.astro';
 import Sizu from '@/images/sizu.svg';
 import SiteLayout from '@/layouts/SiteLayout.astro';
 import { getPosts } from '@/lib/content';
+import { getPostListExcerpt } from '@/lib/posts';
 import * as ui from '@/styles/common.css';
 
 import PostDate from './_internal/Date.astro';
 import * as css from './_internal/posts.css';
 
-const posts = await getPosts();
+const posts = (await getPosts()).map(({ id, data, body }) => ({
+  id,
+  data,
+  excerpt: getPostListExcerpt(body),
+}));
 ---
 
 <SiteLayout title="Posts">

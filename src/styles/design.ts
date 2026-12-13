@@ -36,6 +36,8 @@ type Layout = Pick<
   | 'textWrap'
   | 'whiteSpace'
   | 'overflowWrap'
+  | 'WebkitBoxOrient'
+  | 'WebkitLineClamp'
   | 'borderRadius'
   | 'transform'
   | 'transition'
