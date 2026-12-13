@@ -20,7 +20,7 @@ export const brand = style([
   sprinkles({ gap: 'sm' }),
   { display: 'inline-flex', alignItems: 'center', minHeight: '2.75rem' },
 ]);
-export const wordmark = style({ '@media': { '(width < 20rem)': { display: 'none' } } });
+export const wordmark = style({ '@media': { '(width < 22rem)': { display: 'none' } } });
 export const numeral = sprinkles({ color: 'primary' });
 export const menu = style([sprinkles({ gap: { base: 'base', wide: 'xxl' } }), { display: 'flex' }]);
 export const navLink = style([

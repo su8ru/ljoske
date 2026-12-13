@@ -95,14 +95,27 @@ export const meta = style([
   },
 ]);
 
-export const divider = style({ borderTop: `1px solid ${colors.rule}` });
+export const jump = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  columnGap: space.sm,
+  '@media': {
+    '(max-width: 23rem)': { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)' },
+    [wide]: { columnGap: space.lg },
+  },
+});
+const border = { borderTop: `1px solid ${colors.rule}` };
+export const divider = style(border);
+export const mobileDivider = style({ '@media': { [`not all and ${wide}`]: border } });
 export const hairline = style({
   outline: `1px solid color-mix(in oklch, ${colors.ink} 9%, transparent)`,
   outlineOffset: '-1px',
 });
-export const marker = style({
+const underline = {
   backgroundImage: `linear-gradient(transparent 65%, ${colors.accent} 65% 92%, transparent 92%)`,
-});
+};
+export const marker = style(underline);
+export const targetMarker = style({ selectors: { 'a:target &': underline } });
 export const arrow = style({
   transition: 'transform 180ms ease-out',
   selectors: { 'a:is(:hover,:focus-visible) &': { transform: 'translateX(.22em)' } },
