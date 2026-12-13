@@ -5,11 +5,18 @@ import { buildTimeline } from './timeline';
 
 export type Work = CollectionEntry<'works'>;
 
+type DatedEntry = CollectionEntry<'works' | 'talks'>;
+
+function newestFirst(a: DatedEntry, b: DatedEntry) {
+  return b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id, 'ja');
+}
+
 export async function getWorks() {
-  const works = await getCollection('works');
-  return works.toSorted(
-    (a, b) => b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id, 'ja'),
-  );
+  return (await getCollection('works')).toSorted(newestFirst);
+}
+
+export async function getTalks() {
+  return (await getCollection('talks')).toSorted(newestFirst);
 }
 
 export function requireWork(works: Work[], id: string, source: string): Work {
@@ -22,20 +29,19 @@ export async function getPosts(includeDrafts = import.meta.env.DEV) {
   return selectPosts(await getCollection('posts'), { includeDrafts });
 }
 
+const sources = { post: 'posts', activity: 'activities', talk: 'talks' };
+
 export async function getTimeline() {
-  const [posts, activities, works] = await Promise.all([
+  const [posts, activities, talks, works] = await Promise.all([
     getPosts(false),
     getCollection('activities'),
-    getWorks(),
+    getCollection('talks'),
+    getCollection('works'),
   ]);
-  return buildTimeline(posts, activities).map((item) => ({
+  return buildTimeline(posts, activities, talks).map((item) => ({
     ...item,
     work: item.workId
-      ? requireWork(
-          works,
-          item.workId,
-          `${item.kind === 'post' ? 'posts' : 'activities'}/${item.id}`,
-        )
+      ? requireWork(works, item.workId, `${sources[item.kind]}/${item.id}`)
       : undefined,
   }));
 }
