@@ -13,7 +13,6 @@ export const related = style([link, sprinkles({ color: 'muted' })]);
 export const title = style([
   type.title,
   sprinkles({ marginBlockStart: 'lg', marginBlockEnd: { base: 'xl', wide: 'xxl' } }),
-  { textWrap: 'balance' },
 ]);
 export const below = style([
   divider,
