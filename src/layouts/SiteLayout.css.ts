@@ -22,16 +22,7 @@ export const brand = style([
 ]);
 export const wordmark = style({ '@media': { '(width < 22rem)': { display: 'none' } } });
 export const numeral = sprinkles({ color: 'primary' });
-export const menu = style([sprinkles({ gap: { base: 'base', wide: 'xxl' } }), { display: 'flex' }]);
-export const navLink = style([
-  type.nav,
-  {
-    position: 'relative',
-    display: 'flex',
-    alignItems: 'center',
-    minHeight: '2.75rem',
-  },
-]);
+export const menu = style([sprinkles({ gap: { base: 'base', wide: 'xl' } }), { display: 'flex' }]);
 export const main = style({ flex: '1' });
 export const footer = style([
   wrap,
