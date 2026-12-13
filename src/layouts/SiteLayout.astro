@@ -31,9 +31,9 @@ function currentPage(href: string) {
   return path.startsWith(`${href}/`) ? 'location' : undefined;
 }
 const links = [
-  { label: 'Works', href: '/works' },
   { label: 'Timeline', href: '/timeline' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Works', href: '/works' },
+  { label: 'Posts', href: '/blog' },
   { label: 'Talks', href: '/talks' },
 ];
 ---
@@ -48,7 +48,7 @@ const links = [
     {noIndex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="alternate" type="application/rss+xml" title="Blog | su8ru.dev" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Posts | su8ru.dev" href="/rss.xml" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
