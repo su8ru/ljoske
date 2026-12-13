@@ -5,6 +5,8 @@ export const preview = style({ display: 'block', containerType: 'inline-size' })
 export const frame = style([hairline, { overflow: 'hidden' }]);
 export const image = style({
   width: '100%',
+  aspectRatio: '16 / 9',
+  objectFit: 'cover',
   transition: 'transform 360ms cubic-bezier(.2,.75,.35,1)',
   selectors: { [`${preview}:is(:hover,:focus-visible) &`]: { transform: 'scale(1.025)' } },
 });
