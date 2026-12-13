@@ -1,0 +1,51 @@
+---
+import TimelineItem from '@/components/TimelineItem.astro';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import { getTimeline } from '@/lib/content';
+import * as ui from '@/styles/common.css';
+
+import * as css from './_internal/timeline.css';
+
+const timeline = await getTimeline();
+const groups = Map.groupBy(timeline, (item) =>
+  item.period?.current ? '現在' : item.date.slice(0, 4),
+);
+const sectionId = (label: string) => (label === '現在' ? 'current' : `year-${label}`);
+---
+
+<SiteLayout
+  title="Timeline"
+  description="すばるの経歴と活動記録。大学での在学期間やインターン、ブログや Zenn、Qiita に書いた記事をまとめています。"
+>
+  <div class:list={[ui.wrap, ui.page]}>
+    <div class={ui.pageHead}>
+      <h1 class={ui.pageTitle}>Timeline</h1>
+      <nav aria-label="時期を選択" class={css.jump}>
+        {Array.from(groups.keys(), (label) => (
+          <a href={`#${sectionId(label)}`} class={ui.link}>
+            {label}
+          </a>
+        ))}
+      </nav>
+    </div>
+    <div class={css.years}>
+      {Array.from(groups, ([label, items]) => (
+        <section class={css.year} aria-labelledby={sectionId(label)}>
+          <h2
+            id={sectionId(label)}
+            class:list={label === '現在' ? [ui.currentLabel, css.current] : css.label}
+          >
+            {label}
+          </h2>
+          <ol>
+            {items.map((item) => (
+              <li>
+                <TimelineItem item={item} work={item.work} />
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </div>
+</SiteLayout>
