@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+
+import Icon from '@/components/Icon.astro';
+import type { Work } from '@/lib/content';
+
+import * as css from './WorkImage.css';
+
+interface Props {
+  image: Work['data']['images'][number];
+  index: number;
+}
+
+const {
+  image: { src, alt },
+  index,
+} = Astro.props;
+const id = `image-${index}`;
+const first = index === 0;
+---
+
+<button
+  class={css.open}
+  type="button"
+  commandfor={id}
+  command="show-modal"
+  aria-haspopup="dialog"
+  aria-label={`画像を開く「${alt}」`}
+>
+  <Image
+    src={src}
+    alt={alt}
+    class={css.image}
+    widths={[400, 720, 960, 1280, 1920]}
+    sizes={first ? '(min-width: 78rem) 70rem, 92vw' : 'auto, (min-width: 46rem) 50vw, 100vw'}
+    loading={first ? 'eager' : 'lazy'}
+    quality={88}
+  />
+  <span class={css.caption}>{alt}</span>
+</button>
+<dialog id={id} class={css.dialog} aria-label={alt} closedby="any">
+  <div class={css.controls}>
+    <p class={css.text}>{alt}</p>
+    <button type="button" class={css.close} commandfor={id} command="close">
+      <Icon name="close" />
+      閉じる
+    </button>
+  </div>
+  <Image
+    src={src}
+    alt={alt}
+    width={Math.min(src.width, 2400)}
+    quality={92}
+    loading="lazy"
+    class={css.large}
+  />
+</dialog>

@@ -1,0 +1,83 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { render } from 'astro:content';
+
+import Icon from '@/components/Icon.astro';
+import Prose from '@/components/Prose.astro';
+import TimelineItem from '@/components/TimelineItem.astro';
+import WorkCredits from '@/components/WorkCredits.astro';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import { getTimeline, getWorks } from '@/lib/content';
+import * as ui from '@/styles/common.css';
+
+import * as css from './_internal/detail.css';
+import WorkImage from './_internal/WorkImage.astro';
+
+export const getStaticPaths = (async () => {
+  const [works, timeline] = await Promise.all([getWorks(), getTimeline()]);
+  return works.map((work) => ({
+    params: { id: work.id },
+    props: { work, related: timeline.filter((item) => item.workId === work.id) },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { work, related } = Astro.props;
+const { title, description, date, images } = work.data;
+const [cover, ...gallery] = images;
+const { Content } = await render(work);
+---
+
+<SiteLayout title={title} description={description} cover={cover.src} plain>
+  <article class:list={[ui.wrap, ui.page]}>
+    <header class={css.header}>
+      <div class={css.bar}>
+        <a href="/works" class={ui.link}>
+          <Icon name="back" /> Works
+        </a>
+        <time class={ui.meta} datetime={date}>
+          {date.replaceAll('-', '.')}
+        </time>
+      </div>
+      <h1 class={css.title}>{title}</h1>
+      <p class={css.description}>{description}</p>
+      <div class={css.details}>
+        <WorkCredits work={work} />
+      </div>
+    </header>
+    <div class={css.cover}>
+      <WorkImage image={cover} index={0} />
+    </div>
+    <div class={css.text}>
+      <Prose>
+        <Content />
+      </Prose>
+    </div>
+    {gallery.length > 0 && (
+      <ul class={css.gallery}>
+        {gallery.map((image, index) => (
+          <li>
+            <WorkImage image={image} index={index + 1} />
+          </li>
+        ))}
+      </ul>
+    )}
+    {related.length > 0 && (
+      <section class={css.related}>
+        <h2 class={css.subtitle}>関連する活動</h2>
+        <ol>
+          {related.map((item) => (
+            <li>
+              <TimelineItem item={item} />
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+    <div class={css.back}>
+      <a href="/works" class={ui.link}>
+        <Icon name="back" /> 作品一覧に戻る
+      </a>
+    </div>
+  </article>
+</SiteLayout>
