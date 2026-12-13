@@ -1,0 +1,13 @@
+{
+  "extends": [
+    "@tsconfig/node-lts/tsconfig.json",
+    "astro/tsconfigs/strict",
+    "@tsconfig/strictest/tsconfig.json"
+  ],
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "exactOptionalPropertyTypes": false,
+    "verbatimModuleSyntax": true,
+    "paths": { "@/*": ["./src/*"] }
+  }
+}
