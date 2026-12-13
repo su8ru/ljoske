@@ -40,6 +40,14 @@ pixiv-summer-bootcamp:
   date: "2024-09"
   featured: true
 
+hupass-team:
+  title: "Hupass 開発チーム"
+  description: "サービスダウンからの復旧を目的にジョイン。TanStack Router + Hono への移行を経て、運用・開発を主導しています。"
+  date: "2023-09"
+  endDate: null
+  featured: true
+  work: hupass
+
 hokkaido-univ:
   title: "北海道大学 工学部 情報エレクトロニクス学科 電気電子工学コース"
   date: "2023-04"
