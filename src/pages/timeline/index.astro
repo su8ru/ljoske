@@ -32,10 +32,7 @@ const sectionId = (label: string) => (label === currentPeriodLabel ? 'current' :
     <div class={css.years}>
       {Array.from(groups, ([label, items]) => (
         <section class={css.year} aria-labelledby={sectionId(label)}>
-          <h2
-            id={sectionId(label)}
-            class:list={label === currentPeriodLabel ? [ui.currentLabel, css.current] : css.label}
-          >
+          <h2 id={sectionId(label)} class={label === currentPeriodLabel ? css.current : css.label}>
             {label}
           </h2>
           <ol>

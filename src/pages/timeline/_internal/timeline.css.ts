@@ -1,3 +1,4 @@
+import { currentLabel } from '@/styles/common.css';
 import { sprinkles, style, type, wide } from '@/styles/design';
 
 export const years = style([sprinkles({ gap: { base: 'xl', wide: 'xxl' } }), { display: 'grid' }]);
@@ -14,4 +15,8 @@ export const label = style([
   type.section,
   { '@media': { [wide]: { position: 'sticky', top: '1rem' } } },
 ]);
-export const current = sprinkles({ marginBlockStart: { wide: 'lg' } });
+export const current = style([
+  currentLabel,
+  type.heading,
+  sprinkles({ marginBlockStart: { wide: 'base' } }),
+]);
