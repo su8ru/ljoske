@@ -18,9 +18,10 @@ const outfit = readFileSync(
 const japanese = new URL(import.meta.resolve('@fontsource-variable/noto-sans-jp'));
 const japaneseCss = readFileSync(japanese, 'utf8');
 
-function portrait(size: number, withStars = false): Node {
-  const { radius, avatarRatio, stars: cluster } = portraitLayout;
-  const scale = size / (2 * radius * avatarRatio);
+function portrait(size: number, borderWidth: number, withStars = false): Node {
+  const { radius, stars: cluster } = portraitLayout;
+  const scale = size / (2 * radius);
+  const imageSize = size - 2 * borderWidth;
   return {
     type: 'container',
     style: { display: 'flex', position: 'relative', width: size, height: size },
@@ -28,16 +29,13 @@ function portrait(size: number, withStars = false): Node {
       {
         type: 'container',
         style: {
-          position: 'absolute',
-          top: -size * 0.018,
-          left: -size * 0.035,
-          width: size * 1.053,
-          height: size * 1.053,
-          backgroundColor: colors.primary,
+          width: size,
+          height: size,
+          border: `${borderWidth}px solid ${colors.primary}`,
           borderRadius: '50%',
         },
+        children: [{ type: 'image', src: icon, width: imageSize, height: imageSize }],
       },
-      { type: 'image', src: icon, width: size, height: size, style: { position: 'relative' } },
       ...(withStars
         ? [stars(size / 2 + cluster.x * scale, size / 2 + cluster.y * scale, cluster.scale * scale)]
         : []),
@@ -123,7 +121,7 @@ function postCard(title: string, fontSize: number): Node[] {
         alignItems: 'center',
         gap: 22,
       },
-      children: [portrait(80), wordmark(54)],
+      children: [portrait(88, 4), wordmark(54)],
     },
     stars(1085, 76, 1.24),
   ];
@@ -146,7 +144,7 @@ function prepareCard(title?: string, fontSize = titleSize) {
       gap: 104,
       paddingBottom: title ? 24 : 0,
     },
-    children: title ? postCard(title, fontSize) : [wordmark(184), portrait(356, true)],
+    children: title ? postCard(title, fontSize) : [wordmark(184), portrait(372, 8, true)],
   };
   // Fontsource の unicode-range から、記事タイトルに使う日本語フォントだけを読み込む。
   return renderer.prepare(card, {
