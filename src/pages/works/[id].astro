@@ -3,6 +3,7 @@ import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
 
+import DateRange from '@/components/DateRange.astro';
 import Icon from '@/components/Icon.astro';
 import Prose from '@/components/Prose.astro';
 import TimelineItem from '@/components/TimelineItem.astro';
@@ -44,9 +45,7 @@ const { Content } = await render(work);
         <a href="/works" class={ui.link}>
           <Icon name="back" /> Works
         </a>
-        <time class={ui.meta} datetime={date}>
-          {date.replaceAll('-', '.')}
-        </time>
+        <DateRange date={date} period={work.period} />
       </div>
       <h1 class={css.title}>{title}</h1>
       <p class={css.description}>{description}</p>

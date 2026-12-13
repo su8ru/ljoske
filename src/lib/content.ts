@@ -1,22 +1,20 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
+import type { Period } from './date';
 import { selectPosts } from './posts';
 import { buildTimeline } from './timeline';
+import { sortWorks } from './works';
 
-export type Work = CollectionEntry<'works'>;
-
-type DatedEntry = CollectionEntry<'works' | 'talks'>;
-
-function newestFirst(a: DatedEntry, b: DatedEntry) {
-  return b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id, 'ja');
-}
+export type Work = CollectionEntry<'works'> & { period?: Period };
 
 export async function getWorks() {
-  return (await getCollection('works')).toSorted(newestFirst);
+  return sortWorks(await getCollection('works'));
 }
 
 export async function getTalks() {
-  return (await getCollection('talks')).toSorted(newestFirst);
+  return (await getCollection('talks')).toSorted(
+    (a, b) => b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id, 'ja'),
+  );
 }
 
 export function requireWork(works: Work[], id: string, source: string): Work {

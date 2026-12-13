@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 
 import type { Work } from '@/lib/content';
 
+import DateRange from './DateRange.astro';
 import Icon from './Icon.astro';
 import WorkCredits from './WorkCredits.astro';
 import * as css from './WorkPreview.css';
@@ -37,9 +38,7 @@ const cover = images[0];
       </div>
     </div>
     <p class={css.detail}>
-      <time class={css.year} datetime={date.slice(0, 4)}>
-        {date.slice(0, 4)}
-      </time>
+      <DateRange date={date} period={work.period} yearOnly />
       <span>{description}</span>
     </p>
     <WorkCredits work={work} />

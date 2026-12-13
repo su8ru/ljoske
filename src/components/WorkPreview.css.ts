@@ -27,4 +27,3 @@ export const detail = style([
   sprinkles({ color: 'muted', gap: 'md' }),
   { display: 'flex', alignItems: 'baseline' },
 ]);
-export const year = style({ flexShrink: 0 });
