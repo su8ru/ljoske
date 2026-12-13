@@ -14,9 +14,9 @@ export const GET: APIRoute = async ({ site }) => {
     description,
     trailingSlash: false,
     customData: '<language>ja</language>',
-    items: posts.map(({ id, data }) => ({
+    items: posts.map(({ id, data, excerpt }) => ({
       title: data.title,
-      description: data.summary,
+      description: excerpt,
       link: `/posts/${id}`,
       pubDate: new Date(`${data.publishedOn}T00:00:00+09:00`),
     })),

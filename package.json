@@ -20,7 +20,8 @@
     "@takumi-rs/core": "2.23.2",
     "@vanilla-extract/css": "1.21.3",
     "@vanilla-extract/sprinkles": "1.7.1",
-    "astro": "7.5.1"
+    "astro": "7.5.1",
+    "satteri": "0.11.7"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

@@ -27,7 +27,7 @@ const posts = await getPosts();
       </div>
     ) : (
       <ol>
-        {posts.map(({ id, data }) => (
+        {posts.map(({ id, data, excerpt }) => (
           <li class={ui.divider}>
             <a href={`/posts/${id}`} class={css.post}>
               <div class={css.info}>
@@ -35,7 +35,7 @@ const posts = await getPosts();
                 <Icon name="next" />
               </div>
               <h2 class={css.headline}>{data.title}</h2>
-              <p class={css.summary}>{data.summary}</p>
+              {excerpt && <p class={css.excerpt}>{excerpt}</p>}
             </a>
           </li>
         ))}
