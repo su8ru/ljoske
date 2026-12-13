@@ -1,0 +1,128 @@
+import { style } from '@vanilla-extract/css';
+
+import { colors, space, type, wide } from './theme.css';
+
+export const wrap = style({
+  width: `min(70rem, 100% - 2 * ${space.gutter})`,
+  marginInline: 'auto',
+});
+
+export const reading = style([wrap, { maxWidth: '45rem' }]);
+export const narrow = style([wrap, { maxWidth: '54rem' }]);
+
+export const dotted = style({
+  backgroundImage: `radial-gradient(circle, color-mix(in oklch, ${colors.rule} 70%, transparent) 1px, transparent 1.15px)`,
+  backgroundSize: '1.375rem 1.375rem',
+  backgroundPosition: 'center top',
+});
+
+export const page = style({
+  paddingBlockStart: space.xl,
+  '@media': { [wide]: { paddingBlockStart: space.xxxl } },
+});
+
+export const pageHead = style({
+  display: 'flex',
+  alignItems: 'baseline',
+  flexWrap: 'wrap',
+  gap: space.base,
+  justifyContent: 'space-between',
+  marginBlockEnd: space.xl,
+  '@media': { [wide]: { marginBlockEnd: space.xxl } },
+});
+
+export const pageTitle = style([
+  type.page,
+  {
+    display: 'flex',
+    alignItems: 'baseline',
+    gap: space.sm,
+    '::after': {
+      content: '""',
+      display: 'block',
+      width: '.16em',
+      aspectRatio: '1',
+      borderRadius: '50%',
+      backgroundColor: colors.accent,
+    },
+  },
+]);
+
+export const link = style([
+  type.label,
+  {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: space.sm,
+    width: 'fit-content',
+    minHeight: '2.75rem',
+    selectors: {
+      '&:hover': {
+        textDecoration: 'underline',
+        textUnderlineOffset: '.3em',
+        textDecorationThickness: '1px',
+      },
+    },
+  },
+]);
+
+export const inlineLink = style({
+  color: colors.link,
+  textDecoration: 'underline',
+  textDecorationThickness: '1px',
+  textUnderlineOffset: '.22em',
+  selectors: { '&:hover': { textDecorationThickness: '2px' } },
+});
+
+export const meta = style([
+  type.small,
+  {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: space.sm,
+    color: colors.muted,
+    whiteSpace: 'nowrap',
+    fontVariantNumeric: 'tabular-nums',
+  },
+]);
+
+export const divider = style({ borderTop: `1px solid ${colors.rule}` });
+export const hairline = style({
+  outline: `1px solid color-mix(in oklch, ${colors.ink} 9%, transparent)`,
+  outlineOffset: '-1px',
+});
+export const marker = style({
+  backgroundImage: `linear-gradient(transparent 65%, ${colors.accent} 65% 92%, transparent 92%)`,
+});
+export const arrow = style({
+  transition: 'transform 180ms ease-out',
+  selectors: { 'a:is(:hover,:focus-visible) &': { transform: 'translateX(.22em)' } },
+});
+
+export const visuallyHidden = style({
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  overflow: 'hidden',
+  clipPath: 'inset(50%)',
+  whiteSpace: 'nowrap',
+});
+
+export const currentLabel = style([
+  type.small,
+  {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: space.sm,
+    color: colors.accentInk,
+    whiteSpace: 'nowrap',
+    '::before': {
+      content: '""',
+      width: '.5rem',
+      aspectRatio: '1',
+      borderRadius: '50%',
+      backgroundColor: colors.accentInk,
+      boxShadow: `0 0 0 .25rem color-mix(in oklch, ${colors.accent} 32%, transparent)`,
+    },
+  },
+]);
