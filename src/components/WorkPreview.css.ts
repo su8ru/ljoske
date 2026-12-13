@@ -1,8 +1,7 @@
-import { hairline } from '@/styles/common.css';
 import { sprinkles, style, type } from '@/styles/design';
 
 export const preview = style({ display: 'block', containerType: 'inline-size' });
-export const frame = style([hairline, { overflow: 'hidden' }]);
+export const frame = style({ overflow: 'hidden' });
 export const image = style({
   width: '100%',
   aspectRatio: '16 / 9',

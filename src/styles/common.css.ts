@@ -128,10 +128,6 @@ export const avatarFrame = style({
   border: `6px solid ${colors.primary}`,
   borderRadius: '50%',
 });
-export const hairline = style({
-  outline: `1px solid color-mix(in oklch, ${colors.ink} 9%, transparent)`,
-  outlineOffset: '-1px',
-});
 const underline = {
   backgroundImage: `linear-gradient(transparent 65%, ${colors.accent} 65% 92%, transparent 92%)`,
 };

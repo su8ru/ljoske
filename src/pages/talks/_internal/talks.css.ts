@@ -1,4 +1,3 @@
-import { hairline } from '@/styles/common.css';
 import { sprinkles, style, type, wide } from '@/styles/design';
 
 export const gallery = style([
@@ -18,10 +17,7 @@ export const talk = style([
     '@media': { [wide]: { gridTemplateColumns: 'minmax(0, 1fr)' } },
   },
 ]);
-export const cover = style([
-  hairline,
-  { width: '100%', aspectRatio: '16 / 9', borderRadius: '0.25rem' },
-]);
+export const cover = style({ width: '100%', aspectRatio: '16 / 9', borderRadius: '0.25rem' });
 export const caption = style([sprinkles({ gap: 'xs' }), { display: 'grid' }]);
 export const metadata = style({
   display: 'flex',

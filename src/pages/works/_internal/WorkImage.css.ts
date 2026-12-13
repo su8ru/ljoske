@@ -1,8 +1,7 @@
-import { hairline } from '@/styles/common.css';
 import { sprinkles, style, type } from '@/styles/design';
 
 export const open = style({ display: 'block', width: '100%', textAlign: 'left' });
-export const image = style([hairline, { width: '100%' }]);
+export const image = style({ width: '100%' });
 export const caption = style([
   type.small,
   sprinkles({ color: 'muted', marginBlockStart: 'sm' }),
