@@ -1,6 +1,28 @@
 import { expect, test } from 'vite-plus/test';
 
-import { selectPosts } from './posts';
+import { getPostId, selectPosts } from './posts';
+
+test('公開記事と下書きのディレクトリ名をそのまま記事 ID にする', () => {
+  expect(getPostId('20260510-isekaijoucho/index.md', '2026-05-10')).toBe('20260510-isekaijoucho');
+  expect(getPostId('draft-astro-7/index.md', undefined)).toBe('draft-astro-7');
+});
+
+test.each([
+  ['20260510-note', '2026-05-11', '20260511-'],
+  ['20260510-note', undefined, 'draft-'],
+  ['draft-note', '2026-05-10', '20260510-'],
+])('%s と publishedOn の不一致を検出する', (id, publishedOn, prefix) => {
+  expect(() => getPostId(`${id}/index.md`, publishedOn)).toThrow(
+    new RegExp(`posts/${id}.*publishedOn.*${prefix}`),
+  );
+});
+
+test.each(['note', '260510-note', 'draft-', 'draft-Note', 'draft-a_b', 'draft-a--b', 'draft-a-'])(
+  '規則に合わないディレクトリ名 %s を拒否する',
+  (id) => {
+    expect(() => getPostId(`${id}/index.md`, undefined)).toThrow(/ディレクトリ名.*slug/);
+  },
+);
 
 const draft = { id: 'draft', data: {} };
 const today = { id: 'today', data: { publishedOn: '2026-12-13' } };
