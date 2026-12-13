@@ -10,6 +10,15 @@ export const wrap = style({
 export const reading = style([wrap, { maxWidth: '45rem' }]);
 export const narrow = style([wrap, { maxWidth: '54rem' }]);
 
+export const period = style({
+  display: 'inline-block',
+  width: '.16em',
+  aspectRatio: '1',
+  borderRadius: '50%',
+  backgroundColor: colors.accent,
+  transform: 'translate(.06em,.006em)',
+});
+
 export const dotted = style({
   backgroundImage: `radial-gradient(circle, color-mix(in oklch, ${colors.rule} 70%, transparent) 1px, transparent 1.15px)`,
   backgroundSize: '1.375rem 1.375rem',

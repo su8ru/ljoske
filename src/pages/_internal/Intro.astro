@@ -1,30 +1,30 @@
 ---
 import Avatar from '@/components/Avatar.astro';
 import Icon from '@/components/Icon.astro';
-import { link } from '@/styles/common.css';
+import { pleiades, portraitLayout } from '@/lib/pleiades';
+import { link, period } from '@/styles/common.css';
 import { colors } from '@/styles/theme.css';
 
 import * as css from './Intro.css';
+
+const { radius, avatarRatio, stars } = portraitLayout;
+const viewBox = `${-radius} ${-radius} ${radius * 2} ${radius * 2}`;
 ---
 
 <div class={css.intro}>
   <h1 class={css.name}>
-    subaru<span aria-hidden="true" class={css.period}></span>
+    subaru<span aria-hidden="true" class={period}></span>
   </h1>
   <div class={css.portrait} aria-hidden="true">
-    <svg class={css.decoration} viewBox="0 0 272 272" fill={colors.primary}>
-      <!-- 画像の半径（136 × 98%）に7を足し、左下へ3ずらして縁を4〜10にする。 -->
-      <circle cy="-3" r="140.28" transform="translate(136 136) rotate(225)" />
-      <!-- M45 の明るい6星。回転・拡大前は Alcyone が原点、北が上、東が左（94単位/度）。
-           https://messier.lamost.org/seds/seds.org/messier/en/more/m045_tab.html
-           Atlas, Alcyone, Merope, Electra, Maia, Taygeta の順。 -->
-      <g transform="translate(250 10) rotate(45) scale(1.2)">
-        <circle cx="-35.99" cy="4.86" r="6" />
-        <circle r="11" fill={colors.accent} />
-        <circle cx="24.85" cy="14.74" r="4" fill={colors.accent} />
-        <circle cx="55.97" cy="-0.77" r="5.5" />
-        <circle cx="35.56" cy="-24.69" r="5" />
-        <circle cx="48.83" cy="-34.04" r="3.8" fill={colors.accent} />
+    <svg class={css.decoration} viewBox={viewBox} fill={colors.primary}>
+      <!-- 画像の半径に7を足し、左下へ3ずらして縁を4〜10にする。 -->
+      <circle cy="-3" r={radius * avatarRatio + 7} transform="rotate(225)" />
+      <g
+        transform={`translate(${stars.x} ${stars.y}) rotate(${stars.rotation}) scale(${stars.scale})`}
+      >
+        {pleiades.map(({ color, ...star }) => (
+          <circle {...star} fill={colors[color]} />
+        ))}
       </g>
     </svg>
     <Avatar class={css.avatar} width={266} />

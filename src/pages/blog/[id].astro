@@ -23,7 +23,13 @@ const related = work ? requireWork(await getWorks(), work.id, `posts/${post.id}`
 const { Content } = await render(post);
 ---
 
-<SiteLayout title={title} description={summary} plain noIndex={!publishedOn}>
+<SiteLayout
+  title={title}
+  description={summary}
+  ogImage={`/og/blog/${post.id}.png`}
+  plain
+  noIndex={!publishedOn}
+>
   <div class:list={[ui.reading, ui.page]}>
     <div class={css.info}>
       <a class={ui.link} href="/blog">
