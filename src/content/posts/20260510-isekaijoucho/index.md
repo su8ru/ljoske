@@ -1,6 +1,7 @@
 ---
 title: ヰ世界情緒と出会った
 publishedOn: "2026-05-10"
+sizumeUrl: https://sizu.me/su8ru/posts/3bnu7rv5d5f7
 work: project-canvas
 ---
 
@@ -213,9 +214,5 @@ DAY-2 は逆に原点に帰る Anima Re:birth。**物語りのワルツ** から
 <iframe src="https://www.youtube-nocookie.com/embed/DcjOhUltqTo" title="また、ここから" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 
 （ぜひ Virtual Ties をクリアしてから聴いてね！）
-
----
-
-初出：[しずかなインターネット](https://sizu.me/su8ru/posts/3bnu7rv5d5f7)（2026年5月10日）
 
 <script async src="https://platform.twitter.com/widgets.js"></script>

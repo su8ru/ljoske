@@ -49,6 +49,7 @@ const posts = defineCollection({
   schema: z.object({
     title,
     publishedOn: date.optional(),
+    sizumeUrl: z.url({ protocol: /^https$/, hostname: /^sizu\.me$/ }).optional(),
     featured: z.boolean().optional(),
     work: reference('works').optional(),
   }),

@@ -10,10 +10,8 @@ export const info = style([
 export const headline = style([type.heading, { textWrap: 'pretty' }]);
 export const excerpt = style([type.body, sprinkles({ color: 'muted' })]);
 export const related = style([link, sprinkles({ color: 'muted' })]);
-export const title = style([
-  type.title,
-  sprinkles({ marginBlockStart: 'lg', marginBlockEnd: { base: 'xl', wide: 'xxl' } }),
-]);
+export const header = sprinkles({ marginBlockEnd: { base: 'xl', wide: 'xxl' } });
+export const title = style([type.title, sprinkles({ marginBlockStart: 'lg' })]);
 export const below = style([
   divider,
   sprinkles({ marginBlockStart: 'xxl', paddingBlockStart: 'lg', gap: 'md' }),
