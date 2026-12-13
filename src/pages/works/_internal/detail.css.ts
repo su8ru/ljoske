@@ -14,6 +14,10 @@ export const title = style([
 ]);
 export const description = style([type.lead, sprinkles({ marginBlockStart: 'xs' })]);
 export const details = sprinkles({ marginBlockStart: 'md' });
+export const links = style([
+  sprinkles({ marginBlockStart: 'sm', columnGap: 'lg' }),
+  { display: 'flex', flexWrap: 'wrap' },
+]);
 export const cover = style([sprinkles({ marginBlockEnd: { base: 'xl', wide: 'xxl' } })]);
 export const text = style([reading, { width: '100%' }]);
 export const gallery = style([

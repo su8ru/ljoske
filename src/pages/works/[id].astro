@@ -9,6 +9,7 @@ import TimelineItem from '@/components/TimelineItem.astro';
 import WorkCredits from '@/components/WorkCredits.astro';
 import SiteLayout from '@/layouts/SiteLayout.astro';
 import { getTimeline, getWorks } from '@/lib/content';
+import { getWorkLinks } from '@/lib/workLinks';
 import * as ui from '@/styles/common.css';
 
 import * as css from './_internal/detail.css';
@@ -25,6 +26,7 @@ export const getStaticPaths = (async () => {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { work, related } = Astro.props;
 const { title, description, date, images } = work.data;
+const links = getWorkLinks(work.data.links);
 const [cover, ...gallery] = images;
 const ogImage = await getImage({
   src: cover.src,
@@ -51,6 +53,18 @@ const { Content } = await render(work);
       <div class={css.details}>
         <WorkCredits work={work} />
       </div>
+      {links.length > 0 && (
+        <ul class={css.links}>
+          {links.map(({ href, label }) => (
+            <li>
+              <a class={ui.link} href={href} target="_blank" rel="noopener">
+                {label}
+                <Icon name="external" size="1em" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </header>
     <div class={css.cover}>
       <WorkImage image={cover} index={0} />

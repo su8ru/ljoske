@@ -9,6 +9,7 @@ const title = z.string().trim().min(1);
 const date = z.iso.date();
 const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, '年月は YYYY-MM 形式で指定してください');
 const activityDate = date.or(month);
+const webUrl = z.url({ protocol: /^https?$/ });
 
 const works = defineCollection({
   loader: glob({ base: './src/content/works', pattern: '*/index.md' }),
@@ -20,6 +21,7 @@ const works = defineCollection({
       date,
       type: z.string(),
       role: z.string().optional(),
+      links: z.array(webUrl).default([]),
       images: z.tuple([picture]).rest(picture),
     });
   },
@@ -60,7 +62,7 @@ const activities = defineCollection({
       description: z.string().trim().min(1).optional(),
       date: activityDate,
       endDate: activityDate.nullish(),
-      url: z.url({ protocol: /^https?$/ }).optional(),
+      url: webUrl.optional(),
       featured: z.boolean().optional(),
       work: reference('works').optional(),
     })
