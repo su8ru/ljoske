@@ -9,10 +9,7 @@ import * as css from './_internal/talks.css';
 const years = Map.groupBy(await getTalks(), ({ data }) => data.date.slice(0, 4));
 ---
 
-<SiteLayout
-  title="Talks"
-  description="すばるが勉強会やカンファレンスで発表したスライドの一覧です。"
->
+<SiteLayout title="Talks">
   <div class:list={[ui.wrap, ui.page]}>
     <div class={ui.pageHead}>
       <h1 class={ui.pageTitle}>Talks</h1>

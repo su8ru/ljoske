@@ -14,10 +14,7 @@ const groups = Map.groupBy(timeline, (item) =>
 const sectionId = (label: string) => (label === currentPeriodLabel ? 'current' : `year-${label}`);
 ---
 
-<SiteLayout
-  title="Timeline"
-  description="すばるの経歴と活動記録。大学での在学期間やインターン、登壇資料、このサイトや Zenn、Qiita に書いた記事をまとめています。"
->
+<SiteLayout title="Timeline">
   <div class:list={[ui.wrap, ui.page]}>
     <div class={ui.pageHead}>
       <h1 class={ui.pageTitle}>Timeline</h1>

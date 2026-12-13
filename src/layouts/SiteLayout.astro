@@ -14,13 +14,7 @@ interface Props {
   plain?: boolean;
   noIndex?: boolean;
 }
-const {
-  title,
-  description = 'すばるのポートフォリオ。つくったものや、これまでの活動、ウェブ開発についての記録をまとめています。',
-  ogImage = '/og/site.png',
-  plain,
-  noIndex,
-} = Astro.props;
+const { title, description, ogImage = '/og/site.png', plain, noIndex } = Astro.props;
 const fullTitle = title ? `${title} | su8ru.dev` : 'subaru — su8ru.dev';
 // build.format が file のとき、静的生成中の pathname は .html で終わる。
 const path = Astro.url.pathname.replace(/^\/index\.html$/, '/').replace(/\.html$/, '');
@@ -43,13 +37,13 @@ const links = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    {description && <meta name="description" content={description} />}
     {noIndex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" />
     <link rel="alternate" type="application/rss+xml" title="Posts | su8ru.dev" href="/rss.xml" />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    {description && <meta property="og:description" content={description} />}
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(ogImage, Astro.site)} />
     <meta property="og:type" content="website" />

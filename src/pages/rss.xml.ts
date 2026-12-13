@@ -1,6 +1,7 @@
 import rss from '@astrojs/rss';
 import type { APIRoute } from 'astro';
 
+import { description } from '@/lib/bio';
 import { getPosts } from '@/lib/content';
 
 export const GET: APIRoute = async ({ site }) => {
@@ -10,7 +11,7 @@ export const GET: APIRoute = async ({ site }) => {
   return rss({
     site,
     title: 'Posts | su8ru.dev',
-    description: 'すばるの制作メモと技術記事',
+    description,
     trailingSlash: false,
     customData: '<language>ja</language>',
     items: posts.map(({ id, data }) => ({

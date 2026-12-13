@@ -2,7 +2,6 @@
   "name": "ljoske",
   "version": "0.1.0",
   "private": true,
-  "description": "su8ru.dev — すばるの制作物と活動記録",
   "type": "module",
   "scripts": {
     "build": "astro build",
