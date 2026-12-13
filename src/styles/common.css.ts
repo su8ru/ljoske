@@ -123,15 +123,15 @@ export const currentLabel = style([
     display: 'inline-flex',
     alignItems: 'center',
     gap: space.sm,
-    color: colors.accentInk,
+    color: colors.link,
     whiteSpace: 'nowrap',
     '::before': {
       content: '""',
       width: '.5rem',
       aspectRatio: '1',
       borderRadius: '50%',
-      backgroundColor: colors.accentInk,
-      boxShadow: `0 0 0 .25rem color-mix(in oklch, ${colors.accent} 32%, transparent)`,
+      backgroundColor: colors.primary,
+      boxShadow: `0 0 0 .25rem color-mix(in oklch, ${colors.primary} 32%, transparent)`,
     },
   },
 ]);

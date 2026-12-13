@@ -2,15 +2,16 @@
 import TimelineItem from '@/components/TimelineItem.astro';
 import SiteLayout from '@/layouts/SiteLayout.astro';
 import { getTimeline } from '@/lib/content';
+import { currentPeriodLabel } from '@/lib/timeline';
 import * as ui from '@/styles/common.css';
 
 import * as css from './_internal/timeline.css';
 
 const timeline = await getTimeline();
 const groups = Map.groupBy(timeline, (item) =>
-  item.period?.current ? '現在' : item.date.slice(0, 4),
+  item.period?.current ? currentPeriodLabel : item.date.slice(0, 4),
 );
-const sectionId = (label: string) => (label === '現在' ? 'current' : `year-${label}`);
+const sectionId = (label: string) => (label === currentPeriodLabel ? 'current' : `year-${label}`);
 ---
 
 <SiteLayout
@@ -33,7 +34,7 @@ const sectionId = (label: string) => (label === '現在' ? 'current' : `year-${l
         <section class={css.year} aria-labelledby={sectionId(label)}>
           <h2
             id={sectionId(label)}
-            class:list={label === '現在' ? [ui.currentLabel, css.current] : css.label}
+            class:list={label === currentPeriodLabel ? [ui.currentLabel, css.current] : css.label}
           >
             {label}
           </h2>

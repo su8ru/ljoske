@@ -13,5 +13,4 @@ export const paletteColors = {
   canvas: primary(98, 0.005),
   highlight: primary(78, 0.04),
   accent: accent(78, 0.078),
-  accentInk: accent(46, 0.08),
 };
