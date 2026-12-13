@@ -75,6 +75,23 @@ export const link = style([
   },
 ]);
 
+export const navLink = style([
+  type.nav,
+  {
+    display: 'flex',
+    alignItems: 'center',
+    minHeight: '2.75rem',
+    textDecoration: 'underline 2px transparent',
+    textUnderlineOffset: '.35em',
+    textDecorationSkipInk: 'none',
+    transition: 'text-decoration-color 160ms ease',
+    selectors: {
+      '&:is(:hover, :focus-visible)': { color: 'inherit', textDecorationColor: colors.highlight },
+      '&[aria-current]': { textDecorationColor: colors.primary },
+    },
+  },
+]);
+
 export const inlineLink = style({
   color: colors.link,
   textDecoration: 'underline',

@@ -70,8 +70,8 @@ const links = [
         <ul class={css.menu}>
           {links.map(({ label, href }) => (
             <li>
-              <a href={href} class={css.navLink} aria-current={currentPage(href)}>
-                <span class={currentPage(href) && ui.marker}>{label}</span>
+              <a href={href} class={ui.navLink} aria-current={currentPage(href)}>
+                {label}
               </a>
             </li>
           ))}
