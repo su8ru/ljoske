@@ -17,6 +17,7 @@ pnpm run dev
 | ---------------------------------- | ----------------------------------------------------------------------------- |
 | トップの自己紹介・外部リンク・装飾 | [Intro.astro](src/pages/_internal/Intro.astro)                                |
 | 共通アイコンとファビコン           | [icon.png](src/images/icon.png) と [favicon.ico](public/favicon.ico)          |
+| 共通・ブログの OGP 画像            | [ogp.ts](src/lib/ogp.ts)                                                      |
 | アイコンの作者表記                 | [SiteLayout.astro](src/layouts/SiteLayout.astro)                              |
 | 展示する作品と順番                 | [SelectedWorks.astro](src/pages/_internal/SelectedWorks.astro) の `selection` |
 | 展示の列幅と上下のずらし方         | [SelectedWorks.css.ts](src/pages/_internal/SelectedWorks.css.ts)              |
@@ -24,7 +25,7 @@ pnpm run dev
 | 活動や外部記事                     | [activities.yaml](src/content/activities.yaml)                                |
 | トップの Timeline に載せる項目     | 活動やブログの原稿に `featured: true` を指定                                  |
 | ブログの原稿                       | [src/content/posts](src/content/posts) の各ディレクトリ                       |
-| 基準色・文字組み・余白             | [theme.css.ts](src/styles/theme.css.ts)                                       |
+| 基準色、文字組み・余白             | [palette.ts](src/styles/palette.ts)、[theme.css.ts](src/styles/theme.css.ts)  |
 | Markdown 本文の組版                | [prose.css.ts](src/styles/prose.css.ts)                                       |
 
 ## ブログを書く
@@ -97,7 +98,7 @@ Timeline 一覧にはすべての活動と公開記事が並ぶ。トップに�
 
 ## 画面を調整する
 
-[theme.css.ts](src/styles/theme.css.ts) では、`palette` に OKLCH の色相を指定し、各色の明度と彩度を `primary` または `accent` に渡す。`primary` はアイコンの縁・文字・リンク・罫線・背景・文字選択時の背景に、`accent` は見出し末尾の丸・ナビのマーカー・Timeline の「現在」などに使う。
+[palette.ts](src/styles/palette.ts) では、`palette` に OKLCH の色相を指定し、各色の明度と彩度を `primary` または `accent` に渡す。`primary` はアイコンの縁・文字・リンク・罫線・背景・文字選択時の背景に、`accent` は見出し末尾の丸・ナビのマーカー・Timeline の「現在」などに使う。
 
 共通部品は `src/components/`、ページ専用の部品やスタイルは各ページの `_internal/` に置く。親がリストの幅と間隔、子が画像とキャプションを管理する。Markdown の本文には `Prose` を使う。
 
@@ -112,6 +113,12 @@ export const caption = style([
   { display: 'flex', alignItems: 'baseline' },
 ]);
 ```
+
+## OGP 画像を確認する
+
+トップと各一覧には[共通画像](http://localhost:4321/og/site.png)、作品詳細には `images` の先頭の画像を使う。ブログ記事には `title` を入れた画像を自動生成する。開発中は `/og/blog/<id>.png` で確認できる（[記事の例](http://localhost:4321/og/blog/isekaijoucho.png)）。
+
+共通画像と記事画像はビルド時に 1200 × 630 の PNG として生成する。長いタイトルは文字を小さくして収め、最小サイズでも5行を超える部分は省略する。下書きの画像は本番ビルドに含めない。
 
 ## 公開前に確認する
 
