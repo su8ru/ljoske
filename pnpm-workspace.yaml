@@ -5,3 +5,4 @@ trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 10080
 allowBuilds:
   esbuild: true
+  workerd: true

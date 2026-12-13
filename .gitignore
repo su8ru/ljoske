@@ -3,6 +3,9 @@ dist/
 .astro/
 .vite/
 .vite-plus/
+.wrangler/
+.dev.vars
+.dev.vars.*
 .env
 .env.*
 !.env.example
