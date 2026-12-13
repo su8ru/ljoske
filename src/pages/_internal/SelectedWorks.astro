@@ -1,0 +1,22 @@
+---
+import WorkPreview from '@/components/WorkPreview.astro';
+import { getWorks, requireWork } from '@/lib/content';
+
+import * as css from './SelectedWorks.css';
+
+const works = await getWorks();
+const selection = [
+  { id: 'project-canvas', placement: css.featured },
+  { id: 'haimemo-cs', placement: css.right },
+  { id: 'hupass', placement: css.left },
+  { id: 'cappuccino', placement: css.last },
+];
+---
+
+<ul class={css.exhibition}>
+  {selection.map(({ id, placement }) => (
+    <li class={placement}>
+      <WorkPreview work={requireWork(works, id, 'トップの展示')} heading="h3" />
+    </li>
+  ))}
+</ul>

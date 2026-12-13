@@ -1,0 +1,49 @@
+---
+import Icon from '@/components/Icon.astro';
+import TimelineItem from '@/components/TimelineItem.astro';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import { getTimeline } from '@/lib/content';
+import * as ui from '@/styles/common.css';
+
+import * as css from './_internal/home.css';
+import Intro from './_internal/Intro.astro';
+import SelectedWorks from './_internal/SelectedWorks.astro';
+
+const featured = (await getTimeline()).filter((item) => item.featured);
+---
+
+<SiteLayout>
+  <div class={ui.wrap}>
+    <Intro />
+    <section aria-labelledby="works">
+      <div class={css.sectionHead}>
+        <h2 id="works" class={css.sectionTitle}>
+          Works
+        </h2>
+        <a href="/works" class={ui.link} aria-label="作品をすべて見る">
+          すべて見る <Icon name="next" />
+        </a>
+      </div>
+      <SelectedWorks />
+    </section>
+    {featured.length > 0 && (
+      <section aria-labelledby="timeline" class={css.timeline}>
+        <div class={css.sectionHead}>
+          <h2 id="timeline" class={css.sectionTitle}>
+            Timeline
+          </h2>
+          <a href="/timeline" class={ui.link} aria-label="活動をすべて見る">
+            すべて見る <Icon name="next" />
+          </a>
+        </div>
+        <ol>
+          {featured.map((item) => (
+            <li>
+              <TimelineItem item={item} work={item.work} compact />
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+  </div>
+</SiteLayout>
