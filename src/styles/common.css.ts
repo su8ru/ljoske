@@ -107,6 +107,10 @@ export const jump = style({
 const border = { borderTop: `1px solid ${colors.rule}` };
 export const divider = style(border);
 export const mobileDivider = style({ '@media': { [`not all and ${wide}`]: border } });
+export const avatarFrame = style({
+  border: `6px solid ${colors.primary}`,
+  borderRadius: '50%',
+});
 export const hairline = style({
   outline: `1px solid color-mix(in oklch, ${colors.ink} 9%, transparent)`,
   outlineOffset: '-1px',

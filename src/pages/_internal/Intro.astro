@@ -7,7 +7,7 @@ import { colors } from '@/styles/theme.css';
 
 import * as css from './Intro.css';
 
-const { radius, avatarRatio, stars } = portraitLayout;
+const { radius, stars } = portraitLayout;
 const viewBox = `${-radius} ${-radius} ${radius * 2} ${radius * 2}`;
 ---
 
@@ -16,9 +16,7 @@ const viewBox = `${-radius} ${-radius} ${radius * 2} ${radius * 2}`;
     subaru<span aria-hidden="true" class={period}></span>
   </h1>
   <div class={css.portrait} aria-hidden="true">
-    <svg class={css.decoration} viewBox={viewBox} fill={colors.primary}>
-      <!-- 画像の半径に7を足し、左下へ3ずらして縁を4〜10にする。 -->
-      <circle cy="-3" r={radius * avatarRatio + 7} transform="rotate(225)" />
+    <svg class={css.decoration} viewBox={viewBox}>
       <g
         transform={`translate(${stars.x} ${stars.y}) rotate(${stars.rotation}) scale(${stars.scale})`}
       >
@@ -27,7 +25,9 @@ const viewBox = `${-radius} ${-radius} ${radius * 2} ${radius * 2}`;
         ))}
       </g>
     </svg>
-    <Avatar class={css.avatar} width={266} />
+    <div class={css.frame}>
+      <Avatar class={css.avatar} width={260} />
+    </div>
   </div>
   <div class={css.copy}>
     <p class={css.bio}>
