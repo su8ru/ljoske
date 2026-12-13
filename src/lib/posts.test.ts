@@ -1,6 +1,6 @@
 import { expect, test } from 'vite-plus/test';
 
-import { getPostId, selectPosts } from './posts';
+import { getPostExcerpt, getPostId, selectPosts } from './posts';
 
 test('公開記事と下書きのディレクトリ名をそのまま記事 ID にする', () => {
   expect(getPostId('20260510-isekaijoucho/index.md', '2026-05-10')).toBe('20260510-isekaijoucho');
@@ -48,4 +48,22 @@ test('公開日前なら対象の原稿を示して止める', () => {
   expect(() => selectPosts([today], { includeDrafts: false, now })).toThrow(
     /posts\/today.*2026-12-13.*2026-12-12/,
   );
+});
+
+test('見出しや画像、引用を除き、本文の先頭3段落を抜粋する', () => {
+  const body = [
+    '# 見出し',
+    '![写真](./photo.webp)',
+    '**最初**の[段落](https://example.com)。',
+    '> 引用',
+    '2段落目は\n途中で改行。',
+    '最後は `code`。',
+    '4段落目。',
+  ].join('\n\n');
+  expect(getPostExcerpt(body)).toBe('最初の段落。 2段落目は 途中で改行。 最後は code。');
+});
+
+test('3段落に満たない場合はある分だけ使い、本文がなければ抜粋を作らない', () => {
+  expect(getPostExcerpt('ひとこと。')).toBe('ひとこと。');
+  expect(getPostExcerpt('![写真](./photo.webp)')).toBeUndefined();
 });
