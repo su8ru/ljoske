@@ -39,7 +39,7 @@ export const title = style([
 ]);
 export const related = style([
   type.small,
-  sprinkles({ color: 'link', gap: 'sm' }),
+  sprinkles({ color: 'muted', gap: 'sm' }),
   { display: 'inline-flex', alignItems: 'center', width: 'fit-content' },
 ]);
 export const start = sprinkles({ color: 'ink' });

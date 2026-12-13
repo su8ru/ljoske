@@ -45,8 +45,8 @@ const { Content } = await render(post);
     </article>
     <div class={css.below}>
       {related && (
-        <a class={ui.link} href={`/works/${related.id}`}>
-          Related Work: {related.data.title}
+        <a class={css.related} href={`/works/${related.id}`}>
+          Related Works: {related.data.title}
           <Icon name="next" />
         </a>
       )}

@@ -1,4 +1,4 @@
-import { divider } from '@/styles/common.css';
+import { divider, link } from '@/styles/common.css';
 import { sprinkles, style, type } from '@/styles/design';
 
 export const empty = style([type.body, sprinkles({ gap: 'md' }), { display: 'grid' }]);
@@ -9,6 +9,7 @@ export const info = style([
 ]);
 export const headline = style([type.heading, { textWrap: 'pretty' }]);
 export const summary = style([type.body, sprinkles({ color: 'muted' })]);
+export const related = style([link, sprinkles({ color: 'muted' })]);
 export const title = style([
   type.title,
   sprinkles({ marginBlockStart: 'lg', marginBlockEnd: { base: 'xl', wide: 'xxl' } }),
