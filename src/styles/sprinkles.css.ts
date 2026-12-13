@@ -25,7 +25,6 @@ const palette = defineProperties({
       ink: colors.ink,
       muted: colors.muted,
       link: colors.link,
-      accentInk: colors.accentInk,
     },
     backgroundColor: { canvas: colors.canvas, primary: colors.primary, accent: colors.accent },
     borderColor: { rule: colors.rule },

@@ -1,6 +1,6 @@
 ---
 import type { Work } from '@/lib/content';
-import { sourceName, type TimelineEntry } from '@/lib/timeline';
+import { currentPeriodLabel, sourceName, type TimelineEntry } from '@/lib/timeline';
 import { currentLabel, meta, visuallyHidden } from '@/styles/common.css';
 
 import Icon from './Icon.astro';
@@ -27,7 +27,7 @@ const showCurrentLabel = compact && period?.current && period.endDate !== null;
       <span class={visuallyHidden}>から</span>
       {period.endDate === null ? (
         <span class={period.current ? css.current : css.future}>
-          {period.current ? '現在' : '未定'}
+          {period.current ? currentPeriodLabel : '未定'}
         </span>
       ) : (
         <time class={period.futureEnd ? css.future : css.start} datetime={period.endDate}>
@@ -54,7 +54,7 @@ const showCurrentLabel = compact && period?.current && period.endDate !== null;
       ) : (
         <p class={css.title}>{item.title}</p>
       )}
-      {showCurrentLabel && <span class={currentLabel}>現在</span>}
+      {showCurrentLabel && <span class={currentLabel}>{currentPeriodLabel}</span>}
     </div>
     {item.description && <p class={css.description}>{item.description}</p>}
     {work && (

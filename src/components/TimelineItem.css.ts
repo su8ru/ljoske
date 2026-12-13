@@ -43,7 +43,7 @@ export const related = style([
   { display: 'inline-flex', alignItems: 'center', width: 'fit-content' },
 ]);
 export const start = sprinkles({ color: 'ink' });
-export const current = sprinkles({ color: 'accentInk' });
+export const current = sprinkles({ color: 'link' });
 export const future = sprinkles({ color: 'muted' });
 export const currentTitle = style([
   sprinkles({ columnGap: 'base', rowGap: 'xs' }),

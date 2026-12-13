@@ -34,10 +34,12 @@ export interface TimelineEntry {
   workId?: string;
 }
 
+export const currentPeriodLabel = 'Now';
+
 function getPeriod({ date, endDate }: Activity['data'], today: string): TimelineEntry['period'] {
   // 省略は単発の記録、null は終了未定の期間。
   if (endDate === undefined) return undefined;
-  // 年月だけの期間は終了月の末日まで「現在」に含める。
+  // 年月だけの期間は終了月の末日まで進行中とする。
   const asOf = today.slice(0, date.length);
   return {
     endDate,
