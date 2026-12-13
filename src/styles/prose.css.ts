@@ -17,7 +17,6 @@ globalStyle(`${prose} > * + .twitter-tweet`, { marginBlockStart: `${space.lg} !i
 globalStyle(`${prose} :is(h2, h3, h4)`, {
   lineHeight: 1.55,
   fontWeight: 620,
-  textWrap: 'pretty',
   marginBlockStart: space.xl,
   marginBlockEnd: space.base,
 });
@@ -72,7 +71,6 @@ globalStyle(`${prose} :is(th,td)`, {
   padding: `${space.md} ${space.md}`,
   borderBottom: `1px solid ${colors.rule}`,
   textAlign: 'start',
-  textWrap: 'pretty',
 });
 globalStyle(`${prose} th`, {
   backgroundColor: `color-mix(in oklch, ${colors.primary} 17%, transparent)`,

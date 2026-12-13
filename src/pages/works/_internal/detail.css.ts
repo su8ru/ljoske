@@ -7,11 +7,7 @@ export const bar = style({
   justifyContent: 'space-between',
   alignItems: 'center',
 });
-export const title = style([
-  type.title,
-  sprinkles({ marginBlockStart: 'base' }),
-  { textWrap: 'pretty' },
-]);
+export const title = style([type.title, sprinkles({ marginBlockStart: 'base' })]);
 export const description = style([type.lead, sprinkles({ marginBlockStart: 'xs' })]);
 export const details = sprinkles({ marginBlockStart: 'md' });
 export const links = style([

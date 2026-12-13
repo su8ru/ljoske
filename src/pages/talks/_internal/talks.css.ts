@@ -24,5 +24,5 @@ export const metadata = style({
   justifyContent: 'space-between',
   alignItems: 'center',
 });
-export const title = style([type.label, { textWrap: 'pretty' }]);
-export const event = style([type.small, sprinkles({ color: 'muted' }), { textWrap: 'pretty' }]);
+export const title = type.label;
+export const event = style([type.small, sprinkles({ color: 'muted' })]);

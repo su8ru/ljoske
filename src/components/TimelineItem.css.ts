@@ -34,7 +34,6 @@ export const title = style([
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    textWrap: 'pretty',
   },
 ]);
 export const related = style([
@@ -52,5 +51,5 @@ export const currentTitle = style([
 export const description = style([
   type.small,
   sprinkles({ color: 'muted' }),
-  { whiteSpace: 'pre-line', textWrap: 'pretty' },
+  { whiteSpace: 'pre-line' },
 ]);
