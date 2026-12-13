@@ -1,3 +1,4 @@
+import { portraitLayout } from '@/lib/pleiades';
 import { sprinkles, style, type, wide } from '@/styles/design';
 
 export const intro = style([
@@ -39,7 +40,10 @@ export const decoration = style({
   width: '100%',
   overflow: 'visible',
 });
-export const avatar = style({ position: 'relative', width: '98%' });
+export const avatar = style({
+  position: 'relative',
+  width: `${portraitLayout.avatarRatio * 100}%`,
+});
 
 export const copy = style({
   gridColumn: '1/-1',

@@ -1,3 +1,10 @@
+// トップと共通 OGP で、アイコンの中心を原点にして星を配置する。
+export const portraitLayout = {
+  radius: 136,
+  avatarRatio: 0.98,
+  stars: { x: 114, y: -126, scale: 1.2, rotation: 45 },
+} as const;
+
 // M45 の明るい6星。Alcyone が原点、北が上、東が左（94単位/度）。
 // https://messier.lamost.org/seds/seds.org/messier/en/more/m045_tab.html
 // Atlas, Alcyone, Merope, Electra, Maia, Taygeta の順。

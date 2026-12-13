@@ -1,11 +1,14 @@
 ---
 import Avatar from '@/components/Avatar.astro';
 import Icon from '@/components/Icon.astro';
-import { pleiades } from '@/lib/pleiades';
+import { pleiades, portraitLayout } from '@/lib/pleiades';
 import { link, period } from '@/styles/common.css';
 import { colors } from '@/styles/theme.css';
 
 import * as css from './Intro.css';
+
+const { radius, avatarRatio, stars } = portraitLayout;
+const viewBox = `${-radius} ${-radius} ${radius * 2} ${radius * 2}`;
 ---
 
 <div class={css.intro}>
@@ -13,10 +16,12 @@ import * as css from './Intro.css';
     subaru<span aria-hidden="true" class={period}></span>
   </h1>
   <div class={css.portrait} aria-hidden="true">
-    <svg class={css.decoration} viewBox="0 0 272 272" fill={colors.primary}>
-      <!-- 画像の半径（136 × 98%）に7を足し、左下へ3ずらして縁を4〜10にする。 -->
-      <circle cy="-3" r="140.28" transform="translate(136 136) rotate(225)" />
-      <g transform="translate(250 10) rotate(45) scale(1.2)">
+    <svg class={css.decoration} viewBox={viewBox} fill={colors.primary}>
+      <!-- 画像の半径に7を足し、左下へ3ずらして縁を4〜10にする。 -->
+      <circle cy="-3" r={radius * avatarRatio + 7} transform="rotate(225)" />
+      <g
+        transform={`translate(${stars.x} ${stars.y}) rotate(${stars.rotation}) scale(${stars.scale})`}
+      >
         {pleiades.map(({ color, ...star }) => (
           <circle {...star} fill={colors[color]} />
         ))}

@@ -5,7 +5,7 @@ import { Renderer, type Node } from '@takumi-rs/core';
 
 import { paletteColors as colors } from '@/styles/palette';
 
-import { pleiades } from './pleiades';
+import { pleiades, portraitLayout } from './pleiades';
 
 const renderer = new Renderer();
 const cardSize = { width: 1200, height: 630 };
@@ -18,7 +18,9 @@ const outfit = readFileSync(
 const japanese = new URL(import.meta.resolve('@fontsource-variable/noto-sans-jp'));
 const japaneseCss = readFileSync(japanese, 'utf8');
 
-function portrait(size: number): Node {
+function portrait(size: number, withStars = false): Node {
+  const { radius, avatarRatio, stars: cluster } = portraitLayout;
+  const scale = size / (2 * radius * avatarRatio);
   return {
     type: 'container',
     style: { display: 'flex', position: 'relative', width: size, height: size },
@@ -36,6 +38,9 @@ function portrait(size: number): Node {
         },
       },
       { type: 'image', src: icon, width: size, height: size, style: { position: 'relative' } },
+      ...(withStars
+        ? [stars(size / 2 + cluster.x * scale, size / 2 + cluster.y * scale, cluster.scale * scale)]
+        : []),
     ],
   };
 }
@@ -71,7 +76,12 @@ function wordmark(fontSize: number): Node {
 function stars(x: number, y: number, scale: number): Node {
   return {
     type: 'container',
-    style: { position: 'absolute', left: x, top: y, transform: 'rotate(45deg)' },
+    style: {
+      position: 'absolute',
+      left: x,
+      top: y,
+      transform: `rotate(${portraitLayout.stars.rotation}deg)`,
+    },
     children: pleiades.map(({ cx, cy, r, color }) => ({
       type: 'container',
       style: {
@@ -136,9 +146,7 @@ function prepareCard(title?: string, fontSize = titleSize) {
       gap: 104,
       paddingBottom: title ? 24 : 0,
     },
-    children: title
-      ? blogCard(title, fontSize)
-      : [wordmark(184), portrait(356), stars(1026, 95, 1.85)],
+    children: title ? blogCard(title, fontSize) : [wordmark(184), portrait(356, true)],
   };
   // Fontsource の unicode-range から、記事タイトルに使う日本語フォントだけを読み込む。
   return renderer.prepare(card, {
