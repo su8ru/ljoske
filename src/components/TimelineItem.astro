@@ -51,9 +51,9 @@ const showCurrentLabel = compact && period?.current;
   <div class={css.content}>
     <div class={showCurrentLabel ? css.currentTitle : undefined}>
       {item.url ? (
-        <a class={css.title} href={item.url}>
+        <a class={css.title} href={item.url} target="_blank" rel="noopener">
           <span>{item.title}</span>
-          <Icon name={item.kind === 'post' ? 'next' : 'external'} size="1.1em" />
+          <Icon name="external" size="1.1em" />
         </a>
       ) : (
         <p class={css.title}>{item.title}</p>
