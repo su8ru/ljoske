@@ -125,6 +125,34 @@ pnpm run preview --port 4322
 
 Vite+ で整形・Lint と単体テスト、Astro で型検査と静的生成を行う。`pnpm run format` でコードを整形できる。記事や作品の Markdown は自動整形の対象外。
 
-[本番用プレビュー](http://localhost:4322/)は `dist/` の内容を表示する。下書きの URL が 404 になり、一覧や RSS にも出ないことを確認する。配信先では `/works/hupass` のような拡張子なしの URL で対応する `.html` を返す設定が必要になる。
+[本番用プレビュー](http://localhost:4322/)は `dist/` の内容を表示する。下書きの URL が 404 になり、一覧や RSS にも出ないことを確認する。Workers と同じルーティングで確認するには、ビルド後に `pnpm exec wrangler dev` を実行する。
 
-[GitHub Actions](.github/workflows/ci.yml) は検査とビルドまでを行う。デプロイは含まない。
+## Cloudflare Workers にデプロイする
+
+[GitHub Actions](.github/workflows/ci.yml) は検査・ビルド・Wrangler のドライランに通った `dist/` を Workers Static Assets で配信する。
+
+- **本番** — `main` への push で [ljoske.su8ru.workers.dev](https://ljoske.su8ru.workers.dev) に公開する。[CI の Run workflow](https://github.com/su8ru/ljoske/actions/workflows/ci.yml) から `main` を選んで再デプロイできる。
+- **PR プレビュー** — 同じリポジトリ内の PR を開くと、PR ごとに公開 URL が発行される。たとえば PR #123 は `https://pr-123-ljoske.su8ru.workers.dev` で確認できる。追加の push で同じ URL を更新し、マージまたはクローズすると削除する。フォークや Dependabot からの PR はドライランまで行う。
+
+### 初回設定
+
+GitHub の [Settings → Environments](https://github.com/su8ru/ljoske/settings/environments) で、本番用の `production` と PR 用の `development` に次の2つを登録する。Cloudflare 側では対象アカウントの `workers.dev` サブドメインを `su8ru` に設定しておく。
+
+| 種別                 | 名前                    | 値                                                                                                                            |
+| -------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Environment variable | `CLOUDFLARE_ACCOUNT_ID` | デプロイ先の Cloudflare アカウント ID                                                                                         |
+| Environment secret   | `CLOUDFLARE_API_TOKEN`  | 対象アカウントの [Workers Scripts 編集権限](https://developers.cloudflare.com/workers/previews/examples/) を持つ API トークン |
+
+トークンは `gh secret set` の入力欄に貼り付ける。コマンドの引数やリポジトリのファイルには書かない。
+
+```sh
+gh secret set CLOUDFLARE_API_TOKEN --env production
+gh secret set CLOUDFLARE_API_TOKEN --env development
+```
+
+### 独自ドメインに切り替える
+
+1. Cloudflare で Worker `ljoske` に [カスタムドメイン](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) を接続する。[wrangler.jsonc](wrangler.jsonc) では現在 `workers.dev` のみを有効にしている。
+2. GitHub の [Repository variables](https://github.com/su8ru/ljoske/settings/variables/actions) に `SITE_URL` を `https://su8ru.dev` として登録し、`main` で CI を再実行する。ビルドは `production` 環境の外で行うため、リポジトリに設定する。
+
+[Astro の設定](astro.config.ts) は `SITE_URL` を canonical・OGP・RSS の絶対 URL に使う。未設定時は `https://ljoske.su8ru.workers.dev` になる。PR では常にその PR のプレビュー URL を使う。手元では `SITE_URL=https://su8ru.dev pnpm run build` で切り替え後の出力を確認できる。
