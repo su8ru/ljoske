@@ -1,5 +1,6 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
 
 import Icon from '@/components/Icon.astro';
@@ -25,10 +26,16 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { work, related } = Astro.props;
 const { title, description, date, images } = work.data;
 const [cover, ...gallery] = images;
+const ogImage = await getImage({
+  src: cover.src,
+  width: Math.min(cover.src.width, 1200),
+  format: 'jpeg',
+  quality: 88,
+});
 const { Content } = await render(work);
 ---
 
-<SiteLayout title={title} description={description} cover={cover.src} plain>
+<SiteLayout title={title} description={description} ogImage={ogImage.src} plain>
   <article class:list={[ui.wrap, ui.page]}>
     <header class={css.header}>
       <div class={css.bar}>

@@ -2,11 +2,8 @@
 import '@fontsource-variable/outfit';
 import '@fontsource-variable/noto-sans-jp';
 import '@/styles/global.css';
-import { getImage } from 'astro:assets';
-
 import Avatar from '@/components/Avatar.astro';
 import Icon from '@/components/Icon.astro';
-import avatar from '@/images/icon.png';
 import * as ui from '@/styles/common.css';
 
 import * as css from './SiteLayout.css';
@@ -14,24 +11,18 @@ import * as css from './SiteLayout.css';
 interface Props {
   title?: string;
   description?: string;
-  cover?: ImageMetadata;
+  ogImage?: string;
   plain?: boolean;
   noIndex?: boolean;
 }
 const {
   title,
   description = 'すばるのポートフォリオ。つくったものや、これまでの活動、ウェブ開発についての記録をまとめています。',
-  cover = avatar,
+  ogImage = '/og/site.png',
   plain,
   noIndex,
 } = Astro.props;
 const fullTitle = title ? `${title} | su8ru.dev` : 'subaru — su8ru.dev';
-const image = await getImage({
-  src: cover,
-  width: Math.min(cover.width, 1200),
-  format: cover === avatar ? 'png' : 'jpeg',
-  quality: 88,
-});
 // build.format が file のとき、静的生成中の pathname は .html で終わる。
 const path = Astro.url.pathname.replace(/^\/index\.html$/, '/').replace(/\.html$/, '');
 const canonical = new URL(path, Astro.site);
@@ -60,9 +51,9 @@ const links = [
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(image.src, Astro.site)} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content={cover === avatar ? 'summary' : 'summary_large_image'} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class={!plain ? ui.dotted : undefined}>
     <a href="#main" class={css.skipLink}>
