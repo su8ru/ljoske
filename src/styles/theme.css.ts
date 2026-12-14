@@ -1,8 +1,17 @@
-import { createGlobalTheme, styleVariants } from '@vanilla-extract/css';
+import { assignVars, createGlobalTheme, globalStyle, styleVariants } from '@vanilla-extract/css';
 
 import { paletteColors } from './palette';
 
 export const colors = createGlobalTheme(':root', paletteColors);
+
+export const wide = '(min-width: 46rem)';
+
+const layoutSpace = createGlobalTheme(':root', { section: '4.5rem', gutter: '1.25rem' });
+globalStyle(':root', {
+  '@media': {
+    [wide]: { vars: assignVars(layoutSpace, { section: '6rem', gutter: '2.5rem' }) },
+  },
+});
 
 export const space = {
   none: '0',
@@ -14,11 +23,8 @@ export const space = {
   xl: '2rem',
   xxl: '3rem',
   xxxl: '4rem',
-  section: 'clamp(4.5rem, 9vw, 8rem)',
-  gutter: 'clamp(1.25rem, 5vw, 4rem)',
+  ...layoutSpace,
 };
-
-export const wide = '(min-width: 46rem)';
 
 export const font = 'var(--font-outfit)';
 
