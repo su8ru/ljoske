@@ -99,10 +99,7 @@ SL冬の湿原号に乗るために釧路空港→釧路→標茶→知床斜里
 
 （これは投稿する勇気がなくて幕張のときに追い投稿したやつ）
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">投稿する勇気が出ないまま行き場をなくした眠りゆく芽吹きもこっそり投稿させてください……#みんなで創るヰ世界情緒ライブMV #ヰ世界情緒Anima3 <a href="https://t.co/GIYvI0HVwo">pic.twitter.com/GIYvI0HVwo</a></p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/1852718986359963977">2024年11月2日</a>
-</blockquote>
+https://x.com/su8ru_n/status/1852718986359963977
 
 ## 普通自動車運転免許を取得した
 
@@ -122,10 +119,7 @@ SL冬の湿原号に乗るために釧路空港→釧路→標茶→知床斜里
 
 ピクシブ株式会社の技術職向け夏インターンシップ「PIXIV SUMMER BOOT CAMP 2024」の pixiv（イラスト・マンガ・小説）フロントエンドコースに参加しました。
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">ピクシブの夏インターン、pixiv フロントエンドコースに参加してきました✌<br>充実した 8 日間で楽しかった〜〜〜〜 <a href="https://t.co/QixRjkgcKw">pic.twitter.com/QixRjkgcKw</a></p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/1834614323005800558">2024年9月13日</a>
-</blockquote>
+https://x.com/su8ru_n/status/1834614323005800558
 
 ## 鏑木ろこが 3D になった
 
@@ -153,10 +147,7 @@ SL冬の湿原号に乗るために釧路空港→釧路→標茶→知床斜里
 
 江別にある北海道情報大学にて、ボカロＰのいるかアイスさんを招いての講演があるということで行ってきました。大学主催なのに部外者が参加できるの、懐が深すぎる。
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">めちゃくちゃおもしろかったし、すきなことに取り組む背中を押された気がする<br>はるばる行ってよかった、ほんとにありがとうございました！！#JMeetup</p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/1848699905248014740">2024年10月22日</a>
-</blockquote>
+https://x.com/su8ru_n/status/1848699905248014740
 
 ## TypeSpec に大きめの PR を投げて merge された
 
@@ -172,15 +163,9 @@ SL冬の湿原号に乗るために釧路空港→釧路→標茶→知床斜里
 
 アリーナ席に行くのはちょっとまだ怖いので、両日スタンド席で安心しつつ、ペンライトは全力で振って楽しんでいました。楽しかった……
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">過去イチでステージよく見えたし、やっぱり魔女はかっこいい……最高でした……<br><br>（機を逃し続けてライブ 3 回目にして初投稿、次の目標は銀テ…！）#みんなで創る神椿幕張戦線MV_VWP #現象2再 <a href="https://t.co/7xv79IiDWz">pic.twitter.com/7xv79IiDWz</a></p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/1852716005216448524">2024年11月2日</a>
-</blockquote>
+https://x.com/su8ru_n/status/1852716005216448524
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">『何者』よすぎたね……#みんなで創る神椿幕張戦線MV_花譜 #怪歌再 <a href="https://t.co/bMqIxR48Mb">pic.twitter.com/bMqIxR48Mb</a></p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/1853058003798495361">2024年11月3日</a>
-</blockquote>
+https://x.com/su8ru_n/status/1853058003798495361
 
 ## アルバイトを始めた
 
@@ -200,10 +185,7 @@ SL冬の湿原号に乗るために釧路空港→釧路→標茶→知床斜里
 
 ![モニターに映った「Collection Bouquet」とペンライト](./collection-bouquet.webp)
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">最高のライブでした……🙏#コレクションブーケライブ <a href="https://t.co/eRuLN7alKB">pic.twitter.com/eRuLN7alKB</a></p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/1865739421641031917">2024年12月8日</a>
-</blockquote>
+https://x.com/su8ru_n/status/1865739421641031917
 
 ## コミケ初参戦してみた
 
@@ -244,9 +226,4 @@ SL冬の湿原号に乗るために釧路空港→釧路→標茶→知床斜里
 
 もっと来年の抱負を書きたかったけど時間がないので、来年の抱負は来年考えます！
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">ドアクローズまでの間にもせっせとアウトプット#力強くアウトプットする日 <a href="https://t.co/4t0rPBoZ7R">pic.twitter.com/4t0rPBoZ7R</a></p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/1874012349486817482">2024年12月31日</a>
-</blockquote>
-
-<script async src="https://platform.twitter.com/widgets.js"></script>
+https://x.com/su8ru_n/status/1874012349486817482

@@ -23,8 +23,7 @@ String.fromCodePoint(0x30f0) // "ヰ"
 String.fromCodePoint(0x30f1) + "世界情緒" // "ヱ世界情緒"
 ```
 
-<blockquote class="twitter-tweet"><p lang="ja" dir="ltr">ヱ世界情緒「毎日蕎麦を食べます」</p>&mdash; mimifuwacc (@mimifuwacc) <a href="https://x.com/mimifuwacc/status/2105117741263081962?ref_src=twsrc%5Etfw">September 30, 2026</a></blockquote>
-<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+https://x.com/mimifuwacc/status/2105117741263081962
 
 disclaimer: この記事は Node.js v26.15.0 を前提にしています。
 
