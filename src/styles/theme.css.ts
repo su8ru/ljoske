@@ -4,7 +4,7 @@ import { paletteColors } from './palette';
 
 export const colors = createGlobalTheme(':root', paletteColors);
 
-export const wide = '(min-width: 46rem)';
+export const wide = '(min-width: 48rem)';
 
 const layoutSpace = createGlobalTheme(':root', { section: '4.5rem', gutter: '1.25rem' });
 globalStyle(':root', {

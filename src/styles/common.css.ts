@@ -10,6 +10,8 @@ export const wrap = style({
 export const reading = style([wrap, { maxWidth: '45rem' }]);
 export const narrow = style([wrap, { maxWidth: '54rem' }]);
 
+export const twoColumnImageSizes = `auto, ${wide} 50vw, 100vw`;
+
 export const period = style({
   display: 'inline-block',
   width: '.16em',
