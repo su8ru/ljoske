@@ -3,6 +3,7 @@ import { dirname } from 'node:path';
 import { markdownToMdast, type MdastNode } from 'satteri';
 
 import { japanDate } from './date';
+import { embeds } from './embeds';
 
 interface Post {
   id: string;
@@ -69,7 +70,7 @@ function inlineText(node: MdastNode): string {
 }
 
 function* postParagraphs(body = '') {
-  for (const node of markdownToMdast(body).children) {
+  for (const node of markdownToMdast(body, { mdastPlugins: [embeds] }).children) {
     if (node.type !== 'paragraph' && node.type !== 'code') continue;
     const content = node.type === 'code' ? node.value : inlineText(node);
     const text = content.replace(/\s+/g, ' ').trim();
