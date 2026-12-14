@@ -1,4 +1,4 @@
-import { divider, link } from '@/styles/common.css';
+import { divider, link, note } from '@/styles/common.css';
 import { sprinkles, style, type, wide } from '@/styles/design';
 
 export const empty = style([type.body, sprinkles({ gap: 'md' }), { display: 'grid' }]);
@@ -24,6 +24,22 @@ export const header = sprinkles({ marginBlockEnd: { base: 'xl', wide: 'xxl' } })
 export const title = style([type.title, sprinkles({ marginBlockStart: 'lg' })]);
 export const below = style([
   divider,
-  sprinkles({ marginBlockStart: 'xxl', paddingBlockStart: 'lg', gap: 'md' }),
+  sprinkles({
+    marginBlockStart: 'xxl',
+    paddingBlockStart: 'xl',
+    gap: { base: 'lg', wide: 'xl' },
+  }),
   { display: 'grid' },
 ]);
+export const pagination = style([
+  sprinkles({ gap: { base: 'lg', wide: 'xxl' } }),
+  { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', alignItems: 'start' },
+]);
+const adjacent = style([type.label, sprinkles({ gap: 'sm' }), { display: 'grid' }]);
+export const newer = style([adjacent, { justifySelf: 'start' }]);
+export const older = style([
+  adjacent,
+  { justifySelf: 'end', placeItems: 'start end', textAlign: 'right' },
+]);
+export const beginning = style([note, { textAlign: 'right' }]);
+export const back = style([link, { justifySelf: 'center' }]);
