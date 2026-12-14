@@ -12,7 +12,7 @@ sizumeUrl: https://sizu.me/su8ru/posts/6h6eahntzva7
 
 馴染みのある新宿を背景に、歌声と歌詞とすべてに圧倒されて魅了された
 
-<iframe src="https://www.youtube-nocookie.com/embed/tMKrECxEpq8" title="花譜 #22「過去を喰らう」" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+https://www.youtube.com/watch?v=tMKrECxEpq8
 
 ---
 
@@ -26,7 +26,7 @@ sizumeUrl: https://sizu.me/su8ru/posts/6h6eahntzva7
 
 ↓この背景もめちゃくちゃ馴染みのある場所（多摩市関戸）
 
-<iframe src="https://www.youtube-nocookie.com/embed/N5hInoyU-WY" title="花譜 #33「命に嫌われている（Prayer Ver.）」" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+https://www.youtube.com/watch?v=N5hInoyU-WY
 
 ---
 
