@@ -3,7 +3,7 @@ title: \u30f0世界情緒
 publishedOn: "2026-12-14"
 ---
 
-この記事は [ヰ組エンジニア Advent Calendar 2026](https://adventar.org/calendars/12922) 14 日目の記事です。
+この記事は [ヰ組エンジニア Advent Calendar 2026](https://adventar.org/calendars/12922) DAY-14 の記事です。
 
 こんにちは、すばるです。
 
