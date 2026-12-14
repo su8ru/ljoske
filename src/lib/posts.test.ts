@@ -63,6 +63,16 @@ test('見出しや画像、引用を除き、本文の先頭3段落を抜粋す�
   expect(getPostExcerpt(body)).toBe('最初の段落。 2段落目は 途中で改行。 最後は code。');
 });
 
+test('コードブロックは中身を1段落として本文の順に抜粋する', () => {
+  const body = ['前。', '```js\nconst x = 1;\n  console.log(x);\n```', '後。', '続き。'].join(
+    '\n\n',
+  );
+  expect(getPostExcerpt(body)).toBe('前。 const x = 1; console.log(x); 後。');
+  expect(getPostListExcerpt(body)).toBe(
+    '前。\u3000const x = 1; console.log(x);\u3000後。\u3000続き。',
+  );
+});
+
 test('3段落に満たない場合はある分だけ使い、本文がなければ抜粋を作らない', () => {
   expect(getPostExcerpt('ひとこと。')).toBe('ひとこと。');
   expect(getPostExcerpt('![写真](./photo.webp)')).toBeUndefined();

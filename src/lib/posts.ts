@@ -70,8 +70,9 @@ function inlineText(node: MdastNode): string {
 
 function* postParagraphs(body = '') {
   for (const node of markdownToMdast(body).children) {
-    if (node.type !== 'paragraph') continue;
-    const text = inlineText(node).replace(/\s+/g, ' ').trim();
+    if (node.type !== 'paragraph' && node.type !== 'code') continue;
+    const content = node.type === 'code' ? node.value : inlineText(node);
+    const text = content.replace(/\s+/g, ' ').trim();
     if (text) yield text;
   }
 }
