@@ -7,7 +7,7 @@ export const info = style([
   type.small,
   { display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
 ]);
-export const headline = style([type.heading, { textWrap: 'pretty' }]);
+export const headline = type.heading;
 export const excerpt = style([
   type.body,
   sprinkles({ color: 'muted' }),

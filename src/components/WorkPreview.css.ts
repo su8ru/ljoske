@@ -17,7 +17,7 @@ export const heading = style([
   sprinkles({ gap: 'base' }),
   { display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
 ]);
-export const title = style([type.heading, { textWrap: 'pretty' }]);
+export const title = type.heading;
 export const arrow = style([
   type.item,
   { '@container': { '(width < 22rem)': { display: 'none' } } },
