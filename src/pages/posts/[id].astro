@@ -68,7 +68,7 @@ const { Content } = await render(post);
       )}
       {(newer || older) && (
         <nav class={css.pagination} aria-label="前後の記事">
-          {newer && (
+          {newer ? (
             <a class={css.newer} href={`/posts/${newer.id}`} rel="prev">
               <span class={ui.meta}>
                 <Icon name="back" />
@@ -76,8 +76,12 @@ const { Content } = await render(post);
               </span>
               {newer.data.title}
             </a>
+          ) : (
+            <span class={ui.meta} lang="en">
+              to be continued...
+            </span>
           )}
-          {older && (
+          {older ? (
             <a class={css.older} href={`/posts/${older.id}`} rel="next">
               <span class={ui.meta}>
                 <PostDate publishedOn={older.data.publishedOn} />
@@ -85,6 +89,10 @@ const { Content } = await render(post);
               </span>
               {older.data.title}
             </a>
+          ) : (
+            <span class={css.beginning} lang="en">
+              ...and so it began
+            </span>
           )}
         </nav>
       )}
