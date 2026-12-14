@@ -30,14 +30,19 @@ test.each([
   expect(html).toContain('loading="lazy"');
 });
 
-test('空行がなくても埋め込みを独立したブロックにし、前後の書式を残す', () => {
-  const html = render(`**前**\n${tweet}\n${video}  \n[後](https://example.com)`);
-  expect(html).toMatch(
-    /<p><strong>前<\/strong>\s*<\/p>\s*<blockquote.*<\/blockquote>\s*<iframe.*<\/iframe>\s*<p><a href="https:\/\/example.com">後<\/a><\/p>/,
-  );
+test('空行で区切られた URL だけの段落を埋め込む', () => {
+  const html = render(`前。\n\n${tweet}\n\n${video}\n\n後。`);
+  expect(html).toContain('<blockquote class="twitter-tweet"');
+  expect(html).toContain('<iframe');
 });
 
 test.each([
+  `前。\n${tweet}`,
+  `${video}\n後。`,
+  `${tweet}\n${video}`,
+  `## 見出し\n${tweet}`,
+  `${video}\n## 見出し`,
+  'https://example.com/watch?v=N5hInoyU-WY',
   `文中の ${tweet}`,
   `${video} の紹介`,
   `[${tweet}](${tweet})`,
