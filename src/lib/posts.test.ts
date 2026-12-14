@@ -90,3 +90,9 @@ test('記事一覧は省略記号を含めて200文字に収め、絵文字の�
   expect(getPostListExcerpt(prefix + 'い')).toBe(prefix + 'い');
   expect(getPostListExcerpt(prefix + 'いう')).toBe(prefix + '…');
 });
+
+test('埋め込み URL は記事の説明と一覧の抜粋に含めない', () => {
+  const body = '前。\nhttps://x.com/user/status/20\nhttps://youtu.be/N5hInoyU-WY\n後。';
+  expect(getPostExcerpt(body)).toBe('前。 後。');
+  expect(getPostListExcerpt(body)).toBe('前。　後。');
+});
