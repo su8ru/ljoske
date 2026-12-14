@@ -17,7 +17,6 @@ globalStyle(`${prose} > * + .twitter-tweet`, { marginBlockStart: `${space.lg} !i
 globalStyle(`${prose} :is(h2, h3, h4)`, {
   lineHeight: 1.55,
   fontWeight: 620,
-  textWrap: 'pretty',
   marginBlockStart: space.xl,
   marginBlockEnd: space.base,
 });
@@ -52,7 +51,8 @@ globalStyle(`${prose} iframe[src^="https://www.youtube-nocookie.com/embed/"]`, {
   border: 0,
 });
 globalStyle(`${prose} code`, {
-  fontFamily: 'ui-monospace, "SFMono-Regular", Consolas, monospace',
+  fontFamily: 'var(--font-mono)',
+  fontWeight: 400,
   fontSize: '.9em',
   letterSpacing: 'normal',
 });
@@ -63,7 +63,7 @@ globalStyle(`${prose} :not(pre) > code`, {
 globalStyle(`${prose} :is(pre, table)`, { display: 'block', maxWidth: '100%', overflowX: 'auto' });
 globalStyle(`${prose} pre`, {
   padding: space.base,
-  border: `1px solid ${colors.rule}`,
+  borderRadius: '0.75rem',
   lineHeight: 1.7,
 });
 globalStyle(`${prose} table`, { borderCollapse: 'collapse', fontSize: '.9375rem' });
@@ -72,7 +72,6 @@ globalStyle(`${prose} :is(th,td)`, {
   padding: `${space.md} ${space.md}`,
   borderBottom: `1px solid ${colors.rule}`,
   textAlign: 'start',
-  textWrap: 'pretty',
 });
 globalStyle(`${prose} th`, {
   backgroundColor: `color-mix(in oklch, ${colors.primary} 17%, transparent)`,

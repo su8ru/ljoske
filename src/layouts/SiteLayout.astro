@@ -1,5 +1,6 @@
 ---
-import '@fontsource-variable/outfit';
+import { Font } from 'astro:assets';
+
 import '@/styles/global.css';
 import Avatar from '@/components/Avatar.astro';
 import SocialLink from '@/components/SocialLink.astro';
@@ -35,6 +36,8 @@ const links = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Font cssVariable="--font-outfit" />
+    <Font cssVariable="--font-mono" />
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     {noIndex && <meta name="robots" content="noindex" />}

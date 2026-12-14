@@ -48,7 +48,7 @@ export const copy = style({
   gridColumn: '1/-1',
   '@media': { [wide]: { gridColumn: '1', alignSelf: 'start' } },
 });
-export const bio = style([type.lead, { textWrap: 'pretty' }]);
+export const bio = type.lead;
 export const phrase = style({ display: 'inline-block' });
 export const links = style([
   sprinkles({ columnGap: 'lg', marginBlockStart: 'md' }),

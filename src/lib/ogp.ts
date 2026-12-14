@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
 
 import { Renderer, type Node } from '@takumi-rs/core';
+import { experimental_getFontFileURL, fontData } from 'astro:assets';
 
 import { paletteColors as colors } from '@/styles/palette';
 
@@ -12,11 +12,25 @@ const cardSize = { width: 1200, height: 630 };
 const titleSize = 84;
 const titleLineHeight = 1.35;
 const icon = readFileSync('src/images/icon.png');
-const outfit = readFileSync(
-  new URL(import.meta.resolve('@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2')),
-);
-const japanese = new URL(import.meta.resolve('@fontsource-variable/noto-sans-jp'));
-const japaneseCss = readFileSync(japanese, 'utf8');
+
+async function loadFont(path: string | undefined) {
+  if (!path) throw new Error('OGP 用のフォントが見つかりません。');
+  const response = await fetch(experimental_getFontFileURL(path));
+  if (!response.ok) throw new Error(`フォントの取得に失敗しました (${response.status}) ${path}`);
+  return response.arrayBuffer();
+}
+
+const fonts = [
+  {
+    name: 'Outfit',
+    data: () =>
+      loadFont(fontData['--font-outfit'].find((font) => font.subset === 'latin')?.src[0]?.url),
+  },
+  {
+    name: 'Noto Sans JP',
+    data: () => loadFont(fontData['--font-og-japanese'][0]?.src[0]?.url),
+  },
+];
 
 function portrait(size: number, borderWidth: number, withStars = false): Node {
   const { radius, stars: cluster } = portraitLayout;
@@ -137,7 +151,7 @@ function prepareCard(title?: string, fontSize = titleSize) {
       backgroundImage: `radial-gradient(circle, ${colors.rule} 1.5px, transparent 1.75px)`,
       backgroundSize: '32px 32px',
       backgroundPosition: 'center',
-      fontFamily: title ? 'Outfit, "Noto Sans JP Variable"' : 'Outfit',
+      fontFamily: title ? 'Outfit, "Noto Sans JP"' : 'Outfit',
       color: colors.ink,
       alignItems: 'center',
       justifyContent: 'center',
@@ -146,13 +160,7 @@ function prepareCard(title?: string, fontSize = titleSize) {
     },
     children: title ? postCard(title, fontSize) : [wordmark(184), portrait(372, 8, true)],
   };
-  // Fontsource の unicode-range から、記事タイトルに使う日本語フォントだけを読み込む。
-  return renderer.prepare(card, {
-    ...cardSize,
-    fonts: [{ name: 'Outfit', data: outfit }],
-    css: title ? [japaneseCss] : [],
-    images: { fetch: async (url) => new Response(await readFile(new URL(url, japanese))) },
-  });
+  return renderer.prepare(card, { ...cardSize, fonts });
 }
 
 export async function renderOgp(title?: string) {
