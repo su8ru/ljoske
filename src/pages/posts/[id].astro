@@ -15,11 +15,14 @@ import * as css from './_internal/posts.css';
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
-  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+  return posts.map((post, index) => ({
+    params: { id: post.id },
+    props: { post, newer: posts[index - 1], older: posts[index + 1] },
+  }));
 }) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { post } = Astro.props;
+const { post, newer, older } = Astro.props;
 const { title, publishedOn, sizumeUrl, work } = post.data;
 const related = work ? requireWork(await getWorks(), work.id, `posts/${post.id}`) : undefined;
 const { Content } = await render(post);
@@ -63,8 +66,30 @@ const { Content } = await render(post);
           <Icon name="next" />
         </a>
       )}
-      <a class={ui.link} href="/posts">
-        <Icon name="back" /> Posts
+      {(newer || older) && (
+        <nav class={css.pagination} aria-label="前後の記事">
+          {newer && (
+            <a class={css.newer} href={`/posts/${newer.id}`} rel="prev">
+              <span class={ui.meta}>
+                <Icon name="back" />
+                <PostDate publishedOn={newer.data.publishedOn} />
+              </span>
+              {newer.data.title}
+            </a>
+          )}
+          {older && (
+            <a class={css.older} href={`/posts/${older.id}`} rel="next">
+              <span class={ui.meta}>
+                <PostDate publishedOn={older.data.publishedOn} />
+                <Icon name="next" />
+              </span>
+              {older.data.title}
+            </a>
+          )}
+        </nav>
+      )}
+      <a class={css.back} href="/posts">
+        Posts
       </a>
     </div>
   </div>
