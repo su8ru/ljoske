@@ -1,83 +1,77 @@
 import { defineMdastPlugin, type MdastNode, type PluginFactoryContext } from 'satteri';
 
+function youtubeId({ hostname, pathname, searchParams }: URL) {
+  if (hostname === 'youtu.be') return pathname.slice(1);
+  if (!['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(hostname)) return;
+  if (pathname === '/watch') return searchParams.get('v');
+  return /^\/(?:shorts|live)\/([^/]+)$/.exec(pathname)?.[1];
+}
+
 function parseEmbed(href: string) {
   const url = URL.parse(href);
   if (!url || url.protocol !== 'https:' || url.username || url.password || url.port) return;
 
-  const { hostname, pathname, searchParams } = url;
-  if (hostname === 'x.com' || hostname === 'twitter.com') {
-    const match = /^\/([A-Za-z0-9_]+\/status\/\d+)\/?$/.exec(pathname);
+  if (url.hostname === 'x.com' || url.hostname === 'twitter.com') {
+    const match = /^\/(\w+\/status\/\d+)\/?$/.exec(url.pathname);
     if (!match) return;
     const link = `https://x.com/${match[1]}`;
     const conversation =
-      searchParams.get('conversation') === 'none' ? ' data-conversation="none"' : '';
+      url.searchParams.get('conversation') === 'none' ? ' data-conversation="none"' : '';
     return {
-      twitter: true,
+      script: 'https://platform.twitter.com/widgets.js',
       html: `<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true"${conversation}><a href="${link}">${link}</a></blockquote>`,
     };
   }
 
-  let id;
-  if (hostname === 'youtu.be') {
-    id = pathname.slice(1);
-  } else if (['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(hostname)) {
-    id =
-      pathname === '/watch'
-        ? searchParams.get('v')
-        : /^\/(?:shorts|live)\/([^/]+)$/.exec(pathname)?.[1];
-  }
+  const id = youtubeId(url);
   if (!id || !/^[\w-]{11}$/.test(id)) return;
   return {
-    twitter: false,
     html: `<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="YouTube 動画" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`,
   };
 }
 
+type Paragraph = Extract<MdastNode, { type: 'paragraph' }>;
+
+// 埋め込みに隣接する改行を除き、本文がある場合だけ段落を作る。
+function textBetween(nodes: Paragraph['children'], start: number, end = nodes.length): Paragraph[] {
+  const from = nodes[start]?.type === 'break' ? start + 1 : start;
+  const to = nodes[end - 1]?.type === 'break' ? end - 1 : end;
+  const children = nodes.slice(from, to);
+  if (children.every((child) => child.type === 'text' && !child.value.trim())) return [];
+  return [{ type: 'paragraph', children }];
+}
+
 export function embeds({ source }: PluginFactoryContext) {
   const lines = source.split('\n');
-  let hasTweet = false;
+  const scripts = new Set<string>();
 
   return defineMdastPlugin({
     name: 'embeds',
     options: { position: true },
     paragraph(node, ctx) {
-      const blocks: MdastNode[] = [];
-      let start = 0;
-
-      // 空行がなければ前後の本文も同じ段落に入る。埋め込みの前後で段落を分ける。
-      function addParagraph(end: number) {
-        const children = node.children.slice(start, end);
-        if (children[0]?.type === 'break') children.shift();
-        if (children.at(-1)?.type === 'break') children.pop();
-        if (children.some((child) => child.type !== 'text' || child.value.trim())) {
-          blocks.push({ type: 'paragraph', children });
-        }
-      }
-
-      for (const [index, child] of node.children.entries()) {
-        if (child.type !== 'link') continue;
-
+      const { children } = node;
+      const matches = children.flatMap((child, index) => {
+        if (child.type !== 'link') return [];
         // Markdown リンクや <URL> はリンクのまま残す。
         const line = child.position?.start.line;
-        if (!line || lines[line - 1]?.trim() !== child.url) continue;
-
+        if (!line || lines[line - 1]?.trim() !== child.url) return [];
         const embed = parseEmbed(child.url);
-        if (!embed) continue;
-        hasTweet ||= embed.twitter;
-        addParagraph(index);
+        return embed ? [{ index, ...embed }] : [];
+      });
+
+      const [first] = matches;
+      if (!first) return;
+      const blocks: MdastNode[] = textBetween(children, 0, first.index);
+      for (const [i, embed] of matches.entries()) {
+        if (embed.script) scripts.add(embed.script);
         blocks.push({ type: 'html', value: embed.html });
-        start = index + 1;
+        blocks.push(...textBetween(children, embed.index + 1, matches[i + 1]?.index));
       }
-      if (!blocks.length) return;
-      addParagraph(node.children.length);
       ctx.replaceNode(node, blocks);
     },
     after(root, ctx) {
-      if (hasTweet) {
-        ctx.appendChild(root, {
-          type: 'html',
-          value: '<script async src="https://platform.twitter.com/widgets.js"></script>',
-        });
+      for (const src of scripts) {
+        ctx.appendChild(root, { type: 'html', value: `<script async src="${src}"></script>` });
       }
     },
   });
