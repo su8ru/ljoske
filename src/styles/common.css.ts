@@ -112,6 +112,14 @@ export const meta = style([
   },
 ]);
 
+export const note = style([
+  type.small,
+  {
+    fontWeight: 330,
+    color: `color-mix(in oklch, ${colors.muted} 90%, ${colors.canvas})`,
+  },
+]);
+
 export const jump = style({
   display: 'flex',
   flexWrap: 'wrap',

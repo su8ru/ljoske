@@ -1,4 +1,4 @@
-import { divider, link, meta } from '@/styles/common.css';
+import { divider, link, note } from '@/styles/common.css';
 import { sprinkles, style, type, wide } from '@/styles/design';
 
 export const empty = style([type.body, sprinkles({ gap: 'md' }), { display: 'grid' }]);
@@ -41,5 +41,5 @@ export const older = style([
   adjacent,
   { justifySelf: 'end', placeItems: 'start end', textAlign: 'right' },
 ]);
-export const beginning = style([meta, { justifySelf: 'end' }]);
+export const beginning = style([note, { textAlign: 'right' }]);
 export const back = style([link, { justifySelf: 'center' }]);
