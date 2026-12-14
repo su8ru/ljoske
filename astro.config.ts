@@ -6,7 +6,7 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   devToolbar: { enabled: false },
-  markdown: { shikiConfig: { theme: 'github-light' } },
+  markdown: { shikiConfig: { theme: 'nord' } },
   fonts: [
     {
       provider: fontProviders.google(),
@@ -16,6 +16,14 @@ export default defineConfig({
       styles: ['normal'],
       subsets: ['latin', 'latin-ext'],
       fallbacks: ['Hiragino Sans', 'Noto Sans JP', 'sans-serif'],
+      optimizedFallbacks: false,
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'JetBrains Mono',
+      cssVariable: '--font-mono',
+      styles: ['normal'],
+      fallbacks: ['monospace'],
       optimizedFallbacks: false,
     },
     {
