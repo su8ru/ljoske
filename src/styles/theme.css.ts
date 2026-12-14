@@ -1,8 +1,17 @@
-import { createGlobalTheme, styleVariants } from '@vanilla-extract/css';
+import { assignVars, createGlobalTheme, globalStyle, styleVariants } from '@vanilla-extract/css';
 
 import { paletteColors } from './palette';
 
 export const colors = createGlobalTheme(':root', paletteColors);
+
+export const wide = '(min-width: 48rem)';
+
+const layoutSpace = createGlobalTheme(':root', { section: '4.5rem', gutter: '1.25rem' });
+globalStyle(':root', {
+  '@media': {
+    [wide]: { vars: assignVars(layoutSpace, { section: '6rem', gutter: '2.5rem' }) },
+  },
+});
 
 export const space = {
   none: '0',
@@ -14,56 +23,57 @@ export const space = {
   xl: '2rem',
   xxl: '3rem',
   xxxl: '4rem',
-  section: 'clamp(4.5rem, 9vw, 8rem)',
-  gutter: 'clamp(1.25rem, 5vw, 4rem)',
+  ...layoutSpace,
 };
-
-export const wide = '(min-width: 46rem)';
 
 export const font = 'var(--font-outfit)';
 
+const fontSize = (base: string, desktop: string) => ({
+  fontSize: base,
+  '@media': { [wide]: { fontSize: desktop } },
+});
+
 export const type = styleVariants({
   wordmark: {
-    fontSize: 'clamp(1.1rem, 2vw, 1.5rem)',
+    ...fontSize('1.125rem', '1.375rem'),
     fontWeight: 600,
     letterSpacing: '-.025em',
     lineHeight: 1,
   },
-  nav: { fontSize: 'clamp(.875rem, 1.6vw, 1.0625rem)', fontWeight: 500, lineHeight: 1.25 },
+  nav: { ...fontSize('.875rem', '1rem'), fontWeight: 500, lineHeight: 1.25 },
   name: {
-    fontSize: 'clamp(3rem, 15vw, 6.5rem)',
+    ...fontSize('clamp(3rem, 15vw, 6.5rem)', 'clamp(6.5rem, 10vw, 8.5rem)'),
     fontWeight: 580,
     letterSpacing: '-.038em',
     lineHeight: 1,
-    '@media': { [wide]: { fontSize: 'clamp(5rem, 10vw, 8.5rem)' } },
   },
   page: {
-    fontSize: 'clamp(3.25rem, 7vw, 5.5rem)',
+    ...fontSize('3.25rem', '4.5rem'),
     fontWeight: 600,
     letterSpacing: '-.045em',
     lineHeight: 1.08,
   },
   title: {
-    fontSize: 'clamp(1.75rem, 4vw, 3rem)',
+    ...fontSize('1.75rem', '2.5rem'),
     fontWeight: 630,
     letterSpacing: '-.02em',
     lineHeight: 1.4,
   },
   section: {
-    fontSize: 'clamp(2.25rem, 4vw, 3.25rem)',
+    ...fontSize('2.25rem', '2.75rem'),
     fontWeight: 570,
     letterSpacing: '-.03em',
     lineHeight: 1.1,
   },
   heading: {
-    fontSize: 'clamp(1.3125rem, 2.4vw, 1.75rem)',
+    ...fontSize('1.3125rem', '1.5rem'),
     fontWeight: 570,
     letterSpacing: '-.01em',
     lineHeight: 1.4,
   },
   item: { fontSize: '1.125rem', fontWeight: 590, lineHeight: 1.6 },
   lead: {
-    fontSize: 'clamp(1rem, 1.75vw, 1.1875rem)',
+    ...fontSize('1rem', '1.0625rem'),
     fontWeight: 420,
     letterSpacing: '.025em',
     lineHeight: 1.85,

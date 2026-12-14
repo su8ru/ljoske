@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 
 import type { Work } from '@/lib/content';
+import { twoColumnImageSizes } from '@/styles/common.css';
 
 import DateRange from './DateRange.astro';
 import Icon from './Icon.astro';
@@ -25,7 +26,7 @@ const cover = images[0];
       alt={cover.alt}
       class={css.image}
       widths={[360, 540, 720, 960, 1280]}
-      sizes="auto, (min-width: 46rem) 50vw, 100vw"
+      sizes={twoColumnImageSizes}
       loading="lazy"
       quality={86}
     />
