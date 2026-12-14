@@ -52,7 +52,8 @@ globalStyle(`${prose} iframe[src^="https://www.youtube-nocookie.com/embed/"]`, {
   border: 0,
 });
 globalStyle(`${prose} code`, {
-  fontFamily: 'ui-monospace, "SFMono-Regular", Consolas, monospace',
+  fontFamily: 'var(--font-mono)',
+  fontWeight: 400,
   fontSize: '.9em',
   letterSpacing: 'normal',
 });
@@ -63,7 +64,7 @@ globalStyle(`${prose} :not(pre) > code`, {
 globalStyle(`${prose} :is(pre, table)`, { display: 'block', maxWidth: '100%', overflowX: 'auto' });
 globalStyle(`${prose} pre`, {
   padding: space.base,
-  border: `1px solid ${colors.rule}`,
+  borderRadius: '0.75rem',
   lineHeight: 1.7,
 });
 globalStyle(`${prose} table`, { borderCollapse: 'collapse', fontSize: '.9375rem' });
