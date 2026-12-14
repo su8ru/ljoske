@@ -1,4 +1,4 @@
-import { defineMdastPlugin, type PluginFactoryContext } from 'satteri';
+import { defineMdastPlugin } from 'satteri';
 
 type Embed = { html: string; script?: string };
 
@@ -31,8 +31,7 @@ function youtube(url: URL): Embed | undefined {
   };
 }
 
-export function embeds({ source }: PluginFactoryContext) {
-  const lines = source.split('\n').map((line) => line.trim());
+export function embeds() {
   const scripts = new Set<string>();
 
   return defineMdastPlugin({
@@ -40,11 +39,10 @@ export function embeds({ source }: PluginFactoryContext) {
     options: { position: true },
     paragraph(node, ctx) {
       const [link] = node.children;
-      if (node.children.length !== 1 || link?.type !== 'link' || !node.position) return;
+      if (node.children.length !== 1 || link?.type !== 'link') return;
 
-      // 見出しの直後など、空行がなくても段落が分かれる場合がある。
-      const index = node.position.start.line - 1;
-      if (lines[index] !== link.url || lines[index - 1] || lines[index + 1]) return;
+      // <URL> や [リンク名](URL) では、リンクの開始位置と表示テキストの開始位置がずれる。
+      if (link.position?.start.offset !== link.children[0]?.position?.start.offset) return;
 
       const url = URL.parse(link.url);
       if (!url || url.protocol !== 'https:' || url.username || url.password || url.port) return;

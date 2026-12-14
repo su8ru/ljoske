@@ -30,18 +30,23 @@ test.each([
   expect(html).toContain('loading="lazy"');
 });
 
-test('空行で区切られた URL だけの段落を埋め込む', () => {
+test('URL だけの段落を埋め込む', () => {
   const html = render(`前。\n\n${tweet}\n\n${video}\n\n後。`);
   expect(html).toContain('<blockquote class="twitter-tweet"');
   expect(html).toContain('<iframe');
 });
 
+test.each([`## 見出し\n${tweet}`, `${video}\n## 見出し`])(
+  '見出しとの間に空行がなくても URL が独立した段落なら埋め込む（%s）',
+  (markdown) => {
+    expect(render(markdown)).toMatch(/<blockquote class="twitter-tweet"|<iframe/);
+  },
+);
+
 test.each([
   `前。\n${tweet}`,
   `${video}\n後。`,
   `${tweet}\n${video}`,
-  `## 見出し\n${tweet}`,
-  `${video}\n## 見出し`,
   'https://example.com/watch?v=N5hInoyU-WY',
   `文中の ${tweet}`,
   `${video} の紹介`,
