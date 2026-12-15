@@ -1,8 +1,6 @@
-import { createGlobalTheme, styleVariants } from '@vanilla-extract/css';
+import { styleVariants } from '@vanilla-extract/css';
 
-import { paletteColors } from './palette';
-
-export const colors = createGlobalTheme(':root', paletteColors);
+export { colors } from './palette.css';
 
 export const space = {
   none: '0',
