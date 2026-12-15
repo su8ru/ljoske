@@ -95,6 +95,18 @@ export const navLink = style([
   },
 ]);
 
+export const themeToggle = style({
+  display: 'grid',
+  placeItems: 'center',
+  width: '2.75rem',
+  aspectRatio: '1',
+  borderRadius: '50%',
+  // 操作領域を確保したままアイコンを本文の右端に揃える。
+  marginInlineEnd: `calc(-1 * ${space.md})`,
+  ':hover': { color: colors.text.link, backgroundColor: colors.surface.secondary },
+  '@media': { '(scripting: none)': { display: 'none' } },
+});
+
 export const inlineLink = style({
   color: colors.text.link,
   textDecoration: 'underline',

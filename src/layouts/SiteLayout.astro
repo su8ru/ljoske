@@ -2,7 +2,10 @@
 import { Font } from 'astro:assets';
 
 import '@/styles/global.css';
+// パレットの変更を全ページで Vite が検知できるよう、レイアウトから直接読み込む。
+import '@/styles/palette.css';
 import Avatar from '@/components/Avatar.astro';
+import Icon from '@/components/Icon.astro';
 import SocialLink from '@/components/SocialLink.astro';
 import * as ui from '@/styles/common.css';
 
@@ -36,6 +39,15 @@ const links = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.dataset['theme'] = 'dark';
+        }
+      } catch {
+        // 保存した設定を読めない場合はライトテーマで表示する。
+      }
+    </script>
     <Font cssVariable="--font-outfit" />
     <Font cssVariable="--font-mono" />
     <title>{fullTitle}</title>
@@ -84,12 +96,36 @@ const links = [
         </a>
         <SocialLink service="twitter" />
       </div>
-      <p class={css.credit}>
-        icon by{' '}
-        <a class={ui.inlineLink} href="https://www.pixiv.net/users/40462352">
-          壱珂
-        </a>
-      </p>
+      <div class={css.footerRow}>
+        <p class={css.credit}>
+          icon by{' '}
+          <a class={ui.inlineLink} href="https://www.pixiv.net/users/40462352">
+            壱珂
+          </a>
+        </p>
+        <button id="theme-toggle" type="button" class={ui.themeToggle}>
+          <span class={css.moon}>
+            <Icon name="moon" />
+            <span class={ui.visuallyHidden}>ダークテーマに切り替える</span>
+          </span>
+          <span class={css.sun}>
+            <Icon name="sun" />
+            <span class={ui.visuallyHidden}>ライトテーマに切り替える</span>
+          </span>
+        </button>
+      </div>
+      <script>
+        document.getElementById('theme-toggle')?.addEventListener('click', () => {
+          const root = document.documentElement;
+          const theme = root.dataset['theme'] === 'dark' ? 'light' : 'dark';
+          root.dataset['theme'] = theme;
+          try {
+            localStorage.setItem('theme', theme);
+          } catch {
+            // 保存できない場合も、このページには選択を反映する。
+          }
+        });
+      </script>
     </footer>
   </body>
 </html>

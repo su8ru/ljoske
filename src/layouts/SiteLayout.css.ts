@@ -30,4 +30,8 @@ export const footer = style([
   sprinkles({ marginBlockStart: 'section', paddingBlock: 'xl' }),
 ]);
 export const footerRow = row;
-export const credit = style([type.caption, sprinkles({ color: 'text.secondary', marginBlockStart: 'xs' })]);
+export const credit = style([type.caption, sprinkles({ color: 'text.secondary' })]);
+export const moon = style({ selectors: { '[data-theme="dark"] &': { display: 'none' } } });
+export const sun = style({
+  selectors: { ':root:not([data-theme="dark"]) &': { display: 'none' } },
+});
