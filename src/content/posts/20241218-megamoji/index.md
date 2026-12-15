@@ -62,15 +62,10 @@ sizumeUrl: https://sizu.me/su8ru/posts/76dccw2ceie0
 
 MEGAMOJI を使ったり使わなかったりしながら絵文字を作っていたら、スロットができていました
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">こんな感じのほしいんだよね～～と言いながら絵文字を作っていたら、いつのまに作られていた #限界開発鯖 <a href="https://t.co/QJExFUFVO3">https://t.co/QJExFUFVO3</a> <a href="https://t.co/YkHDjRxe40">pic.twitter.com/YkHDjRxe40</a></p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/1869037869790302339">2024年12月17日</a>
-</blockquote>
+https://x.com/su8ru_n/status/1869037869790302339
 
 ## 余談2
 
 MEGAMOJI は夏インターンで行ったインターン先の人に教えてもらいました
 
 めっちゃ便利、BIG 感謝
-
-<script async src="https://platform.twitter.com/widgets.js"></script>

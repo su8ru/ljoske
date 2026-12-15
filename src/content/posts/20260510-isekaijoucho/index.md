@@ -47,10 +47,7 @@ work: project-canvas
 
 （@su8ru_ が凍結してはや２年、返して……）
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">【ライブ情報】<br><br>ヰ世界情緒<br>初の有観客ワンマンライブ開催決定！<br><br>KAMITSUBAKI WARS 2024<br>神椿横浜戦線 IN パシフィコ横浜 DAY-1<br>ヰ世界情緒 3rd ONE-MAN LIVE「Anima Ⅲ」<br><br>日程：8月7日(水)<br>会場：パシフィコ横浜 国立大ホール<br><br>チケット等その他の詳細は続報をお待ち下さい。#ヰ世界情緒Anima3 <a href="https://t.co/YiStKPU8YR">pic.twitter.com/YiStKPU8YR</a></p>
-  &mdash; ヰ世界情緒 information (@isekai_info) <a href="https://x.com/isekai_info/status/1778026946850615761">2024年4月10日</a>
-</blockquote>
+https://x.com/isekai_info/status/1778026946850615761
 
 ・・・行くしかないじゃん！
 
@@ -76,10 +73,7 @@ work: project-canvas
 
 ![Anima Ⅲ のステージに映るヰ世界情緒と青い空](./anima-stage.webp)
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">よかった……とてもよかった……#ヰ世界情緒Anima3</p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/1821162368002654635">2024年8月7日</a>
-</blockquote>
+https://x.com/su8ru_n/status/1821162368002654635
 
 ---
 
@@ -87,31 +81,19 @@ work: project-canvas
 
 OE3 に弾丸で行って、帰りの羽田空港でキャンディライブ3 の **ファンサ** を聴いて号泣してたりもしました。
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">夏をこんな最高のライブで締めくくっていいんですか？？ #キャンディライブ3</p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/1976958994293178597">2025年10月11日</a>
-</blockquote>
+https://x.com/su8ru_n/status/1976958994293178597
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">アヰドル情緒、個人的思い入れが深いのでほんとに嬉しくて泣きそう</p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/1976961941987082531">2025年10月11日</a>
-</blockquote>
+https://x.com/su8ru_n/status/1976961941987082531
 
 ライブの前後でお話させていただく知り合いが増えたり、自分の中での「文脈」みたいなものも積み重なり、ライブに行く楽しみ自体もどんどん膨らんでいきました。
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">最初の CALL から最後の CALL までずっと楽しかった<br>ノンブレス・オブリージュも魔女も LOVEぃ も全部よくて、ETERNAL は涙腺が……#春ヰシンギュライブ4 <a href="https://t.co/vSbsqA6NpC">pic.twitter.com/vSbsqA6NpC</a></p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/1985356827249529089">2025年11月3日</a>
-</blockquote>
+https://x.com/su8ru_n/status/1985356827249529089
 
 そして project canvas から数えて２年以上、Virtual Ties がリリース！
 
 ヰ世界情緒の『モシモノセカイ』を形作るお手伝いをさせていただけたことは、人生の中でもトップクラスの幸せでした。
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">うおおパッケージかわいすぎる！！#VirtualTies<br><br>前作 project canvas に続いて、今作でもちょっとだけお手伝いさせていただいております！<br>よろしくお願いします 🙏 <a href="https://t.co/W6eLVGIKoD">pic.twitter.com/W6eLVGIKoD</a></p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/2034585689325752607">2026年3月19日</a>
-</blockquote>
+https://x.com/su8ru_n/status/2034585689325752607
 
 その裏では大学院・修士課程に行かないことを決め、就活真っ只中。
 
@@ -121,10 +103,7 @@ OE3 に弾丸で行って、帰りの羽田空港でキャンディライブ3 �
 
 ともかく、その傍らにはいつも、ヰ世界情緒の創作がありました。
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">ｳﾐｰ <a href="https://t.co/xGBKsHSnqf">pic.twitter.com/xGBKsHSnqf</a></p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/2038140728883438002">2026年3月29日</a>
-</blockquote>
+https://x.com/su8ru_n/status/2038140728883438002
 
 ---
 
@@ -132,19 +111,13 @@ OE3 に弾丸で行って、帰りの羽田空港でキャンディライブ3 �
 
 初めてのスタンディングに恐れ慄きつつ、過去イチで近く見えるバンドメンバーに胸が高鳴ります。
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">きた！！ #フラワークローゼット #ヰ世界情緒2DAYSLIVE <a href="https://t.co/fyYYfxwgcD">pic.twitter.com/fyYYfxwgcD</a></p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/2050143581651030452">2026年5月1日</a>
-</blockquote>
+https://x.com/su8ru_n/status/2050143581651030452
 
 そして始まる DAY-1 Flower Closet、スポットライトの当たるステージには、たしかにヰ世界情緒がいました。というか過去イチで映像演出がよくありませんでした？？
 
 開幕からの新曲 4 連続。（あれ、**果てなきソラへ** って 2024/12 リリースじゃん、新曲…？ C105 の Yostar ブースに聞きに行ったのが懐かしい……。）
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">『鮮やかな〜世界を〜』で ﾇ 本人の髪が後ろのスポットライトによって色とりどりに照らされているの、歌詞通りにすごく綺麗だ</p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/2054918692954386579">2026年5月14日</a>
-</blockquote>
+https://x.com/su8ru_n/status/2054918692954386579
 
 **ARCADIA** - **ANGELIC** - **ETERNAL** メドレー、やばすぎないか？？傘持った！！？！？ それぞれのライブで最後にまとっていた衣装とともに歌ってくれて、ありがとう……。あの日の延長線上に「いま」があることを実感させてくれます。
 
@@ -152,10 +125,7 @@ Capullo、AnimaⅢ ぶりの邂逅。ペンライト振れないがち。
 
 後半は足の感覚が消えつつも、**コンパスローズ** - **モシモノセカイ** - **また、ここから** で号泣し、それどころではなく……。モシモノセカイでペンラ振りたいってずっと思ってました、アヰドルさいこー！！
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">モシモノセカイをライブで聞けてペンラを振れたの、大学生活の総清算という感じで感慨深い<br><br>あんまり記憶ないけど、連番曰く ｶﾜｲｲｰ って叫んでたらしい</p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/2052491423564591329">2026年5月7日</a>
-</blockquote>
+https://x.com/su8ru_n/status/2052491423564591329
 
 ヰ世界情緒を知ったときの色。右手の Nemophila と同時に、左手では Margaret Sol の淡い黄色を点けていました。
 
@@ -163,7 +133,7 @@ Capullo、AnimaⅢ ぶりの邂逅。ペンライト振れないがち。
 
 このレポが 2DAYS ではなく 2YEARS レポになった理由でもあります。
 
-<iframe src="https://www.youtube-nocookie.com/embed/25h5UW0vVck" title="ヰ世界情緒 #71「永久に枯れぬ花」【Official Music Video】" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+https://www.youtube.com/watch?v=25h5UW0vVck
 
 DAY-2 は逆に原点に帰る Anima Re:birth。**物語りのワルツ** から始まり、よく知っている「あのセトリ」をなぞるライブに、テンションも上がっていきます。
 
@@ -173,23 +143,17 @@ DAY-2 は逆に原点に帰る Anima Re:birth。**物語りのワルツ** から
 
 誰か（というかみんな）が Twitter で言っていた、「シリウスの心臓はペンライトで I LOVE YOU を伝えられる曲」というのが素敵だなと思います。
 
-<iframe src="https://www.youtube-nocookie.com/embed/UKZt1vq8bKI" title="ヰ世界情緒 #10 「シリウスの心臓」【Official Music Video】" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+https://www.youtube.com/watch?v=UKZt1vq8bKI
 
 ---
 
 おまけ1：DAY-1 と DAY-2 の間に応援広告を見て回ったり。日常の風景の中にみんなの創作が存在するのって最高。いつか出してみたいな〜と思っています。
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">今回のライブで見に行った応援広告たち！<br><br>どれも愛が詰まっていて最高だし、日常の風景の中に存在しているのがよすぎた 😭😭#ヰ世界情緒2DAYSLIVE #神椿ファンアド <a href="https://t.co/CnvlFTpYZW">pic.twitter.com/CnvlFTpYZW</a></p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/2051704196332986505">2026年5月5日</a>
-</blockquote>
+https://x.com/su8ru_n/status/2051704196332986505
 
 おまけ2：ライブ後は早々に東京を離れ、どこかで見たことあるような？景色やネモフィラへ。ANGELIC 聖地巡礼は次回リベンジ。
 
-<blockquote class="twitter-tweet" data-lang="ja" data-align="center" data-dnt="true">
-  <p lang="ja" dir="ltr">そしてライブ後は星海ちゃん一緒に、どこかで見たことあるような？景色へ 🌊<br>ネモフィラもきれいに咲いててよかった〜！#VirtualTies <a href="https://t.co/DM12V57GBU">pic.twitter.com/DM12V57GBU</a></p>
-  &mdash; すばる ❄ (@su8ru_n) <a href="https://x.com/su8ru_n/status/2051710188655391219">2026年5月5日</a>
-</blockquote>
+https://x.com/su8ru_n/status/2051710188655391219
 
 ---
 
@@ -211,8 +175,6 @@ DAY-2 は逆に原点に帰る Anima Re:birth。**物語りのワルツ** から
 >
 > ―― ヰ世界情緒『また、ここから』
 
-<iframe src="https://www.youtube-nocookie.com/embed/DcjOhUltqTo" title="また、ここから" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+https://www.youtube.com/watch?v=DcjOhUltqTo
 
 （ぜひ Virtual Ties をクリアしてから聴いてね！）
-
-<script async src="https://platform.twitter.com/widgets.js"></script>

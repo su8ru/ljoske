@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 
 import Icon from '@/components/Icon.astro';
 import type { Work } from '@/lib/content';
+import { twoColumnImageSizes } from '@/styles/common.css';
 
 import * as css from './WorkImage.css';
 
@@ -32,7 +33,7 @@ const first = index === 0;
     alt={alt}
     class={css.image}
     widths={[400, 720, 960, 1280, 1920]}
-    sizes={first ? '(min-width: 78rem) 70rem, 92vw' : 'auto, (min-width: 46rem) 50vw, 100vw'}
+    sizes={first ? '(min-width: 78rem) 70rem, 92vw' : twoColumnImageSizes}
     loading={first ? 'eager' : 'lazy'}
     quality={88}
   />

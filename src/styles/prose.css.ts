@@ -21,9 +21,9 @@ globalStyle(`${prose} :is(h2, h3, h4)`, {
   marginBlockEnd: space.base,
 });
 globalStyle(`${prose} h2`, {
-  fontSize: 'clamp(1.375rem, 3vw, 1.75rem)',
+  fontSize: '1.375rem',
   marginBlockStart: space.xxl,
-  '@media': { [wide]: { marginBlockStart: space.xxxl } },
+  '@media': { [wide]: { fontSize: '1.625rem', marginBlockStart: space.xxxl } },
 });
 globalStyle(`${prose} h3`, { fontSize: '1.25rem' });
 globalStyle(`${prose} a`, {
