@@ -40,14 +40,15 @@ const posts = (await getPosts()).map(({ id, data, body }) => ({
                 <span class={ui.meta}>
                   <PostDate publishedOn={data.publishedOn} />
                   {data.sizumeUrl && (
-                    <Sizu
-                      width="18"
-                      height="18"
-                      fill="currentColor"
-                      role="img"
-                      aria-label="しずかなインターネット初出"
-                      title="しずかなインターネット初出"
-                    />
+                    <span title="しずかなインターネット初出">
+                      <Sizu
+                        width="18"
+                        height="18"
+                        fill="currentColor"
+                        role="img"
+                        aria-label="しずかなインターネット初出"
+                      />
+                    </span>
                   )}
                 </span>
                 <Icon name="next" />
