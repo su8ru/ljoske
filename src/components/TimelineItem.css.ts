@@ -23,7 +23,7 @@ export const metadata = style([
 ]);
 export const source = style([
   type.small,
-  sprinkles({ color: 'link' }),
+  sprinkles({ color: 'text.link' }),
   { overflowWrap: 'anywhere' },
 ]);
 export const content = style([sprinkles({ gap: 'sm' }), { display: 'grid', minWidth: 0 }]);
@@ -38,7 +38,7 @@ export const title = style([
 ]);
 export const related = style([
   type.small,
-  sprinkles({ color: 'muted', gap: 'sm' }),
+  sprinkles({ color: 'text.secondary', gap: 'sm' }),
   { display: 'inline-flex', alignItems: 'center', width: 'fit-content' },
 ]);
 export const current = style([currentLabel, type.small, { flexShrink: 0 }]);
@@ -48,6 +48,6 @@ export const currentTitle = style([
 ]);
 export const description = style([
   type.small,
-  sprinkles({ color: 'muted' }),
+  sprinkles({ color: 'text.secondary' }),
   { whiteSpace: 'pre-line' },
 ]);

@@ -10,7 +10,7 @@ export const info = style([
 export const headline = type.heading;
 export const excerpt = style([
   type.body,
-  sprinkles({ color: 'muted' }),
+  sprinkles({ color: 'text.secondary' }),
   {
     display: '-webkit-box',
     WebkitBoxOrient: 'vertical',
@@ -19,7 +19,7 @@ export const excerpt = style([
     '@media': { [wide]: { WebkitLineClamp: 2 } },
   },
 ]);
-export const related = style([link, sprinkles({ color: 'muted' })]);
+export const related = style([link, sprinkles({ color: 'text.secondary' })]);
 export const header = sprinkles({ marginBlockEnd: { base: 'xl', wide: 'xxl' } });
 export const title = style([type.title, sprinkles({ marginBlockStart: 'lg' })]);
 export const below = style([

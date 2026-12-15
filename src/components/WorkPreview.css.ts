@@ -24,6 +24,6 @@ export const arrow = style([
 ]);
 export const detail = style([
   type.small,
-  sprinkles({ color: 'muted', gap: 'md' }),
+  sprinkles({ color: 'text.secondary', gap: 'md' }),
   { display: 'flex', alignItems: 'baseline' },
 ]);
