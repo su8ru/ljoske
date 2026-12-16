@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { Renderer, type Node } from '@takumi-rs/core';
 import { experimental_getFontFileURL, fontData } from 'astro:assets';
 
-import { paletteColors as colors } from '@/styles/palette';
+import { lightColors as colors } from '@/styles/palette.css';
 
 import { pleiades, portraitLayout } from './pleiades';
 
@@ -45,7 +45,7 @@ function portrait(size: number, borderWidth: number, withStars = false): Node {
         style: {
           width: size,
           height: size,
-          border: `${borderWidth}px solid ${colors.primary}`,
+          border: `${borderWidth}px solid ${colors.brand.blue}`,
           borderRadius: '50%',
         },
         children: [{ type: 'image', src: icon, width: imageSize, height: imageSize }],
@@ -69,7 +69,7 @@ function wordmark(fontSize: number): Node {
     },
     children: [
       { type: 'text', text: 'su' },
-      { type: 'text', text: '8', style: { color: colors.primary } },
+      { type: 'text', text: '8', style: { color: colors.brand.blue } },
       { type: 'text', text: 'ru' },
       {
         type: 'container',
@@ -78,7 +78,7 @@ function wordmark(fontSize: number): Node {
           height: '.16em',
           marginLeft: '.06em',
           borderRadius: '50%',
-          backgroundColor: colors.accent,
+          backgroundColor: colors.brand.teal,
         },
       },
     ],
@@ -103,7 +103,7 @@ function stars(x: number, y: number, scale: number): Node {
         width: 2 * r * scale,
         height: 2 * r * scale,
         borderRadius: '50%',
-        backgroundColor: colors[color],
+        backgroundColor: colors.brand[color],
       },
     })),
   };
@@ -147,12 +147,12 @@ function prepareCard(title?: string, fontSize = titleSize) {
     style: {
       ...cardSize,
       display: 'flex',
-      backgroundColor: colors.canvas,
-      backgroundImage: `radial-gradient(circle, ${colors.rule} 1.5px, transparent 1.75px)`,
+      backgroundColor: colors.surface.primary,
+      backgroundImage: `radial-gradient(circle, ${colors.surface.secondary} 1.5px, transparent 1.75px)`,
       backgroundSize: '32px 32px',
       backgroundPosition: 'center',
       fontFamily: title ? 'Outfit, "Noto Sans JP"' : 'Outfit',
-      color: colors.ink,
+      color: colors.text.primary,
       alignItems: 'center',
       justifyContent: 'center',
       gap: 104,

@@ -17,12 +17,12 @@ export const period = style({
   width: '.16em',
   aspectRatio: '1',
   borderRadius: '50%',
-  backgroundColor: colors.accent,
+  backgroundColor: colors.brand.teal,
   transform: 'translate(.06em,.006em)',
 });
 
 export const dotted = style({
-  backgroundImage: `radial-gradient(circle, color-mix(in oklch, ${colors.rule} 70%, transparent) 1px, transparent 1.15px)`,
+  backgroundImage: `radial-gradient(circle, ${colors.surface.secondary} 1px, transparent 1.15px)`,
   backgroundSize: '1.375rem 1.375rem',
   backgroundPosition: 'center top',
 });
@@ -54,7 +54,7 @@ export const pageTitle = style([
       width: '.16em',
       aspectRatio: '1',
       borderRadius: '50%',
-      backgroundColor: colors.accent,
+      backgroundColor: colors.brand.teal,
     },
   },
 ]);
@@ -88,14 +88,29 @@ export const navLink = style([
     textDecorationSkipInk: 'none',
     transition: 'text-decoration-color 160ms ease',
     selectors: {
-      '&:is(:hover, :focus-visible)': { color: 'inherit', textDecorationColor: colors.highlight },
-      '&[aria-current]': { textDecorationColor: colors.primary },
+      '&:is(:hover, :focus-visible)': {
+        color: 'inherit',
+        textDecorationColor: colors.highlight.blue,
+      },
+      '&[aria-current]': { textDecorationColor: colors.brand.blue },
     },
   },
 ]);
 
+export const themeToggle = style({
+  display: 'grid',
+  placeItems: 'center',
+  width: '2.75rem',
+  aspectRatio: '1',
+  borderRadius: '50%',
+  // 操作領域を確保したままアイコンを本文の右端に揃える。
+  marginInlineEnd: `calc(-1 * ${space.md})`,
+  ':hover': { color: colors.text.link, backgroundColor: colors.surface.secondary },
+  '@media': { '(scripting: none)': { display: 'none' } },
+});
+
 export const inlineLink = style({
-  color: colors.link,
+  color: colors.text.link,
   textDecoration: 'underline',
   textDecorationThickness: '1px',
   textUnderlineOffset: '.22em',
@@ -108,7 +123,7 @@ export const meta = style([
     display: 'inline-flex',
     alignItems: 'center',
     gap: space.sm,
-    color: colors.muted,
+    color: colors.text.secondary,
     whiteSpace: 'nowrap',
     fontVariantNumeric: 'tabular-nums',
   },
@@ -118,7 +133,7 @@ export const note = style([
   type.small,
   {
     fontWeight: 330,
-    color: `color-mix(in oklch, ${colors.muted} 90%, ${colors.canvas})`,
+    color: colors.text.secondary,
   },
 ]);
 
@@ -131,15 +146,15 @@ export const jump = style({
     [wide]: { columnGap: space.lg },
   },
 });
-const border = { borderTop: `1px solid ${colors.rule}` };
+const border = { borderTop: `1px solid ${colors.surface.secondary}` };
 export const divider = style(border);
 export const mobileDivider = style({ '@media': { [`not all and ${wide}`]: border } });
 export const avatarFrame = style({
-  border: `6px solid ${colors.primary}`,
+  border: `6px solid ${colors.brand.blue}`,
   borderRadius: '50%',
 });
 const underline = {
-  backgroundImage: `linear-gradient(transparent 65%, ${colors.accent} 65% 92%, transparent 92%)`,
+  backgroundImage: `linear-gradient(transparent 65%, ${colors.highlight.teal} 65% 92%, transparent 92%)`,
 };
 export const marker = style(underline);
 export const targetMarker = style({ selectors: { 'a:target &': underline } });
@@ -161,14 +176,14 @@ export const currentLabel = style({
   display: 'inline-flex',
   alignItems: 'center',
   gap: '.5em',
-  color: colors.link,
+  color: colors.text.link,
   whiteSpace: 'nowrap',
   '::before': {
     content: '""',
     width: '.5em',
     aspectRatio: '1',
     borderRadius: '50%',
-    backgroundColor: colors.primary,
-    boxShadow: `0 0 0 .25rem color-mix(in oklch, ${colors.primary} 32%, transparent)`,
+    backgroundColor: colors.brand.blue,
+    boxShadow: `0 0 0 .25rem ${colors.surface.secondary}`,
   },
 });

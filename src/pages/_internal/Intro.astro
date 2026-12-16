@@ -22,7 +22,7 @@ const viewBox = `${-radius} ${-radius} ${radius * 2} ${radius * 2}`;
         transform={`translate(${stars.x} ${stars.y}) rotate(${stars.rotation}) scale(${stars.scale})`}
       >
         {pleiades.map(({ color, ...star }) => (
-          <circle {...star} fill={colors[color]} />
+          <circle {...star} fill={colors.brand[color]} />
         ))}
       </g>
     </svg>

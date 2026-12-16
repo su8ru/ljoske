@@ -25,4 +25,4 @@ export const metadata = style({
   alignItems: 'center',
 });
 export const title = type.label;
-export const event = style([type.small, sprinkles({ color: 'muted' })]);
+export const event = style([type.small, sprinkles({ color: 'text.secondary' })]);

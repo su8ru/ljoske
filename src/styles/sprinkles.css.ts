@@ -21,13 +21,17 @@ const spacing = defineProperties({
 const palette = defineProperties({
   properties: {
     color: {
-      primary: colors.primary,
-      ink: colors.ink,
-      muted: colors.muted,
-      link: colors.link,
+      'text.primary': colors.text.primary,
+      'text.secondary': colors.text.secondary,
+      'text.link': colors.text.link,
+      'brand.blue': colors.brand.blue,
     },
-    backgroundColor: { canvas: colors.canvas, primary: colors.primary, accent: colors.accent },
-    borderColor: { rule: colors.rule },
+    backgroundColor: {
+      'surface.primary': colors.surface.primary,
+      'surface.secondary': colors.surface.secondary,
+      'highlight.teal': colors.highlight.teal,
+    },
+    borderColor: { 'surface.secondary': colors.surface.secondary },
   },
 });
 

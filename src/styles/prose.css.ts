@@ -27,7 +27,7 @@ globalStyle(`${prose} h2`, {
 });
 globalStyle(`${prose} h3`, { fontSize: '1.25rem' });
 globalStyle(`${prose} a`, {
-  color: colors.link,
+  color: colors.text.link,
   textDecoration: 'underline',
   textDecorationThickness: '1px',
   textUnderlineOffset: '.22em',
@@ -37,11 +37,11 @@ globalStyle(`${prose} :is(ul,ol)`, { paddingInlineStart: space.lg });
 globalStyle(`${prose} ul`, { listStyleType: 'disc' });
 globalStyle(`${prose} ol`, { listStyleType: 'decimal' });
 globalStyle(`${prose} li + li`, { marginBlockStart: space.sm });
-globalStyle(`${prose} li::marker`, { color: colors.link });
+globalStyle(`${prose} li::marker`, { color: colors.text.link });
 globalStyle(`${prose} blockquote`, {
-  borderInlineStart: `4px solid ${colors.highlight}`,
+  borderInlineStart: `4px solid ${colors.highlight.blue}`,
   paddingInlineStart: space.base,
-  color: colors.muted,
+  color: colors.text.secondary,
 });
 globalStyle(`${prose} img`, { maxWidth: '100%', height: 'auto', marginInline: 'auto' });
 globalStyle(`${prose} iframe[src^="https://www.youtube-nocookie.com/embed/"]`, {
@@ -57,7 +57,7 @@ globalStyle(`${prose} code`, {
   letterSpacing: 'normal',
 });
 globalStyle(`${prose} :not(pre) > code`, {
-  backgroundColor: `color-mix(in oklch, ${colors.primary} 22%, transparent)`,
+  backgroundColor: colors.surface.secondary,
   paddingInline: space.xs,
 });
 globalStyle(`${prose} :is(pre, table)`, { display: 'block', maxWidth: '100%', overflowX: 'auto' });
@@ -70,15 +70,13 @@ globalStyle(`${prose} table`, { borderCollapse: 'collapse', fontSize: '.9375rem'
 globalStyle(`${prose} :is(th,td)`, {
   minWidth: '7em',
   padding: `${space.md} ${space.md}`,
-  borderBottom: `1px solid ${colors.rule}`,
+  borderBottom: `1px solid ${colors.surface.secondary}`,
   textAlign: 'start',
 });
-globalStyle(`${prose} th`, {
-  backgroundColor: `color-mix(in oklch, ${colors.primary} 17%, transparent)`,
-});
+globalStyle(`${prose} th`, { backgroundColor: colors.surface.secondary });
 globalStyle(`${prose} hr`, {
   border: 0,
-  borderTop: `1px solid ${colors.rule}`,
+  borderTop: `1px solid ${colors.surface.secondary}`,
   marginBlock: space.xxl,
 });
 globalStyle(`${prose} > :first-child`, { marginBlockStart: 0 });

@@ -2,7 +2,7 @@ import { divider, wrap } from '@/styles/common.css';
 import { sprinkles, style, type } from '@/styles/design';
 
 export const skipLink = style([
-  sprinkles({ backgroundColor: 'accent', paddingInline: 'base', paddingBlock: 'sm' }),
+  sprinkles({ backgroundColor: 'highlight.teal', paddingInline: 'base', paddingBlock: 'sm' }),
   {
     position: 'fixed',
     zIndex: 1,
@@ -21,7 +21,7 @@ export const brand = style([
   { display: 'inline-flex', alignItems: 'center', minHeight: '2.75rem' },
 ]);
 export const wordmark = style({ '@media': { '(width < 22rem)': { display: 'none' } } });
-export const numeral = sprinkles({ color: 'primary' });
+export const numeral = sprinkles({ color: 'brand.blue' });
 export const menu = style([sprinkles({ gap: { base: 'base', wide: 'xl' } }), { display: 'flex' }]);
 export const main = style({ flex: '1' });
 export const footer = style([
@@ -30,4 +30,8 @@ export const footer = style([
   sprinkles({ marginBlockStart: 'section', paddingBlock: 'xl' }),
 ]);
 export const footerRow = row;
-export const credit = style([type.caption, sprinkles({ color: 'muted', marginBlockStart: 'xs' })]);
+export const credit = style([type.caption, sprinkles({ color: 'text.secondary' })]);
+export const moon = style({ selectors: { '[data-theme="dark"] &': { display: 'none' } } });
+export const sun = style({
+  selectors: { ':root:not([data-theme="dark"]) &': { display: 'none' } },
+});

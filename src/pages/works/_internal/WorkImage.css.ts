@@ -4,7 +4,7 @@ export const open = style({ display: 'block', width: '100%', textAlign: 'left' }
 export const image = style({ width: '100%' });
 export const caption = style([
   type.small,
-  sprinkles({ color: 'muted', marginBlockStart: 'sm' }),
+  sprinkles({ color: 'text.secondary', marginBlockStart: 'sm' }),
   { display: 'block' },
 ]);
 export const dialog = style({ width: '96vw', maxWidth: '96vw', maxHeight: '96svh' });
